@@ -1,34 +1,53 @@
 /* Global stylesheet shared by every page on the site. */
 
+/* Light: classic desktop grey with hyperlink blue. Dark: terminal green. */
 :root {
-  --bg: #f7f7f8;
+  --bg: #dcdcdc;
   --surface: #ffffff;
-  --text: #1c1c1f;
-  --muted: #6b6b73;
-  --border: #dcdce0;
-  --input-border: #8a8a93;
-  --accent: #2463eb;
+  --text: #000000;
+  --muted: #3a3a3a;
+  --border: #a0a0a0;
+  --input-border: #767676;
+  --accent: #0000ee;
   --accent-text: #ffffff;
-  --tag-bg: #f1f1f4;
+  --tag-bg: #e6e6e6;
   --error: #c62828;
   --radius: 8px;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: light dark;
 }
 
+/* The footer theme picker sets data-theme="light" or "dark" on <html>;
+   without it the system setting applies. Keep the two dark blocks in sync. */
+:root[data-theme="light"] { color-scheme: light; }
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #141416;
     --surface: #1e1e22;
     --text: #ececf0;
     --muted: #9a9aa3;
     --border: #34343a;
     --input-border: #6e6e78;
-    --accent: #5b8cff;
+    --accent: #4ade80;
     --accent-text: #0b0b0d;
     --tag-bg: #2a2a30;
     --error: #ff6b6b;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141416;
+  --surface: #1e1e22;
+  --text: #ececf0;
+  --muted: #9a9aa3;
+  --border: #34343a;
+  --input-border: #6e6e78;
+  --accent: #4ade80;
+  --accent-text: #0b0b0d;
+  --tag-bg: #2a2a30;
+  --error: #ff6b6b;
 }
 
 /* Base */
@@ -136,7 +155,18 @@ main.container {
 }
 .site-footer .container { padding-top: 16px; padding-bottom: 24px; }
 .site-footer p { margin: 0 0 8px; }
-.site-footer .copyright { margin: 12px 0 0; }
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+.site-footer .copyright { margin: 0; }
+
+.theme-picker { display: flex; align-items: center; gap: 6px; }
+.theme-picker select { padding: 1px 4px; font-size: 0.8rem; }
 
 .footer-links {
   display: flex;

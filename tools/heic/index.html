@@ -6,7 +6,10 @@
   <title>HEIC to JPG, PNG &amp; WebP Online (libheif) – terminal-utils</title>
   <meta name="description" content="Convert HEIC and HEIF photos to JPG, PNG or WebP with libheif compiled to WebAssembly. Runs entirely in your browser: free, private, nothing uploaded.">
   <link rel="icon" href="/favicon.ico" sizes="16x16">
+  <!-- Apply a saved theme before first paint so the page doesn't flash. -->
+  <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/theme.js"></script>
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1e1e22" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
@@ -182,7 +185,16 @@
           <li><a href="/licenses/">Open-source licenses</a></li>
         </ul>
       </nav>
-      <p class="copyright">© 2026 Icterid Software LLC</p>
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 Icterid Software LLC</p>
+        <label class="theme-picker" hidden>Theme
+          <select id="theme-select">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
     </div>
   </footer>
 </body>
