@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open-Source Licenses – terminal-utils</title>
+  <meta name="description" content="Licenses and full source code for the open-source software compiled to WebAssembly on terminal-utils: libheif, libde265 (LGPL-3.0) and toybox (0BSD).">
+  <link rel="icon" href="/favicon.ico" sizes="16x16">
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e1e22" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="terminal-utils">
+  <meta property="og:title" content="Open-Source Licenses">
+  <meta property="og:description" content="Licenses and full source code for the open-source software compiled to WebAssembly on terminal-utils: libheif, libde265 (LGPL-3.0) and toybox (0BSD).">
+  <meta property="og:url" content="https://terminal-utils.online/licenses/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://terminal-utils.online/licenses/">
+  <meta name="robots" content="max-image-preview:large">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://terminal-utils.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Open-Source Licenses",
+            "item": "https://terminal-utils.online/licenses/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="/"><span class="prompt" aria-hidden="true">$ </span>terminal-utils<span class="cursor" aria-hidden="true"></span></a>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/licenses/" aria-current="page">Open-Source Licenses</a></li>
+  </ol>
+</nav>
+<h1>Open-source licenses</h1>
+
+<div class="prose">
+  <section aria-labelledby="heic">
+    <h2 id="heic">HEIC Converter</h2>
+    <p>
+      HEIC decoding uses the following libraries, compiled unmodified to WebAssembly and shipped as
+      a separate module (<code>/tools/heic/heic.wasm</code>). They are licensed under the GNU Lesser
+      General Public License v3. You may replace that module with your own build.
+    </p>
+
+    <h3>libheif</h3>
+    <p>
+      Copyright © struktur AG.
+      <a href="https://github.com/strukturag/libheif">Project page<span class="visually-hidden"> for libheif</span></a> ·
+      <a href="/third-party/heic/libheif-COPYING.txt">License<span class="visually-hidden"> for libheif</span></a> ·
+      <a href="/third-party/heic/libheif-1.20.2.tar.gz">Source<span class="visually-hidden"> code for libheif</span> (1.20.2, tar.gz)</a>
+    </p>
+
+    <h3>libde265</h3>
+    <p>
+      Copyright © struktur AG.
+      <a href="https://github.com/strukturag/libde265">Project page<span class="visually-hidden"> for libde265</span></a> ·
+      <a href="/third-party/heic/libde265-COPYING.txt">License<span class="visually-hidden"> for libde265</span></a> ·
+      <a href="/third-party/heic/libde265-1.0.16.tar.gz">Source<span class="visually-hidden"> code for libde265</span> (1.0.16, tar.gz)</a>
+    </p>
+
+    <h3>Build files</h3>
+    <p>
+      The wrapper and build script used to produce the WebAssembly module:
+      <a href="/third-party/heic/heic.c">heic.c</a> ·
+      <a href="/third-party/heic/build.sh">build.sh</a>.
+    </p>
+  </section>
+
+  <section aria-labelledby="sed">
+    <h2 id="sed">sed Stream Editor</h2>
+    <p>
+      sed is toybox's implementation, compiled unmodified to WebAssembly
+      (<code>/tools/sed/sed.wasm</code>). Toybox is released under the Zero-Clause BSD license.
+    </p>
+
+    <h3>toybox</h3>
+    <p>
+      Copyright © 2006, 2019 Rob Landley.
+      <a href="https://landley.net/toybox/">Project page<span class="visually-hidden"> for toybox</span></a> ·
+      <a href="/third-party/sed/toybox-LICENSE.txt">License<span class="visually-hidden"> for toybox</span></a> ·
+      <a href="/third-party/sed/toybox-0.8.15.tar.gz">Source<span class="visually-hidden"> code for toybox</span> (0.8.15, tar.gz)</a>
+    </p>
+
+    <h3>Build files</h3>
+    <p>
+      The build script and the compatibility headers that fill in Linux APIs WebAssembly lacks:
+      <a href="/third-party/sed/build.sh">build.sh</a> ·
+      <a href="/third-party/sed/compat/emscripten-compat.h">emscripten-compat.h</a> ·
+      <a href="/third-party/sed/compat/sys/inotify.h">sys/inotify.h</a> ·
+      <a href="/third-party/sed/compat/sys/swap.h">sys/swap.h</a> ·
+      <a href="/third-party/sed/compat/sys/personality.h">sys/personality.h</a>.
+    </p>
+  </section>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Open-source command-line tools and libraries, compiled to WebAssembly. Everything runs in your browser - your files never leave your device.</p>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="mailto:icteridsoftware@gmail.com">Contact</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/licenses/">Open-source licenses</a></li>
+        </ul>
+      </nav>
+      <p class="copyright">© 2026 Icterid Software LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

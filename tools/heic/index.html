@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HEIC to JPG, PNG &amp; WebP Online (libheif) – terminal-utils</title>
+  <meta name="description" content="Convert HEIC and HEIF photos to JPG, PNG or WebP with libheif compiled to WebAssembly. Runs entirely in your browser: free, private, nothing uploaded.">
+  <link rel="icon" href="/favicon.ico" sizes="16x16">
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e1e22" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="terminal-utils">
+  <meta property="og:title" content="HEIC to JPG, PNG &amp; WebP Online (libheif)">
+  <meta property="og:description" content="Convert HEIC and HEIF photos to JPG, PNG or WebP with libheif compiled to WebAssembly. Runs entirely in your browser: free, private, nothing uploaded.">
+  <meta property="og:url" content="https://terminal-utils.online/tools/heic/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://terminal-utils.online/tools/heic/">
+  <meta name="robots" content="max-image-preview:large">
+  <script type="module" src="/tools/heic/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://terminal-utils.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "HEIC Converter",
+            "item": "https://terminal-utils.online/tools/heic/"
+          }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "HEIC Converter",
+        "url": "https://terminal-utils.online/tools/heic/",
+        "description": "Convert HEIC and HEIF photos to JPG, PNG or WebP with libheif compiled to WebAssembly. Runs entirely in your browser: free, private, nothing uploaded.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and WebAssembly",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="/"><span class="prompt" aria-hidden="true">$ </span>terminal-utils<span class="cursor" aria-hidden="true"></span></a>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/tools/heic/" aria-current="page">HEIC Converter</a></li>
+  </ol>
+</nav>
+<h1 class="tool-heading">HEIC Converter <span class="program"><span class="visually-hidden">– </span>libheif</span></h1>
+<p class="lead">Convert iPhone photos to JPEG, PNG or WebP. Everything runs in your browser - your photos are never uploaded.</p>
+
+<section class="options" aria-label="Conversion options">
+  <div class="field">
+    <label for="format">Convert to</label>
+    <select id="format">
+      <option value="image/jpeg">JPEG</option>
+      <option value="image/png">PNG</option>
+      <option value="image/webp">WebP</option>
+    </select>
+  </div>
+  <div class="field" id="quality-row">
+    <label for="quality">Quality <output id="quality-value" for="quality">90%</output></label>
+    <input id="quality" type="range" min="0.5" max="1" step="0.01" value="0.9">
+  </div>
+</section>
+
+<label class="drop-zone" id="drop-zone">
+  <input id="file-input" type="file" accept=".heic,.heif,image/heic,image/heif" multiple>
+  <strong>Drop HEIC files here</strong>
+  <span>or click to choose files</span>
+</label>
+
+<ul class="results" id="results" aria-live="polite"></ul>
+<button class="button secondary" id="clear" type="button" hidden>Clear list</button>
+
+<div class="prose about">
+  <section aria-labelledby="what-is-heic">
+    <h2 id="what-is-heic">What is a HEIC file?</h2>
+    <p>
+      HEIC is the photo format iPhones and iPads use by default. It stores images compressed with
+      HEVC (H.265) inside a HEIF container, which makes files smaller than JPEGs of similar quality.
+      Many apps, websites and Windows PCs can't open HEIC files, so converting to JPEG or PNG is the
+      easiest way to share them.
+    </p>
+  </section>
+
+  <section aria-labelledby="how-it-works">
+    <h2 id="how-it-works">How it works: libheif in your browser</h2>
+    <p>
+      This converter runs <a href="https://github.com/strukturag/libheif">libheif</a>, the
+      open-source HEIF library, with the <a href="https://github.com/strukturag/libde265">libde265</a>
+      HEVC decoder. Both are written in C/C++ and compiled to WebAssembly with Emscripten, so the
+      same code you'd run on the command line runs on your device. In Safari, which can read HEIC
+      natively, the browser's own decoder is used instead. The image is then encoded to your chosen
+      format by the browser.
+    </p>
+    <p>The command-line equivalent, using libheif's own tool:</p>
+    <pre><code>heif-dec photo.heic photo.jpg</code></pre>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">Private by design</h2>
+    <p>
+      Your photos are never uploaded. Conversion happens entirely in your browser. Converted files
+      contain only the image:
+      metadata such as camera details and GPS location is not copied.
+    </p>
+  </section>
+
+  <section aria-labelledby="notes">
+    <h2 id="notes">Good to know</h2>
+    <ul>
+      <li>Photos are rotated to display the right way up, as on your phone.</li>
+      <li>If a file contains several images, such as a burst, only the main image is converted.</li>
+      <li>JPEG doesn't support transparency, so transparent areas become white. Choose PNG or WebP to keep them.</li>
+    </ul>
+  </section>
+</div>
+<section class="related-tools" aria-labelledby="related-tools">
+  <h2 id="related-tools">More tools</h2>
+  <ul class="tool-list">
+  <li class="tool" data-search="sed stream editor toybox sed run sed scripts on text and see the output as you type. find and replace, delete lines, and more. text regex find replace sed unix command-line">
+    <a class="tool-link" href="/tools/sed/">
+      <h3 class="tool-name">sed Stream Editor <span class="program"><span class="visually-hidden">– </span>toybox sed</span></h3>
+      <p class="tool-description">Run sed scripts on text and see the output as you type. Find and replace, delete lines, and more.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">regex</li><li class="tag">find</li><li class="tag">replace</li><li class="tag">sed</li><li class="tag">unix</li><li class="tag">command-line</li></ul>
+    </a>
+  </li>
+  <li class="tool" data-search="find and replace toybox sed replace words or phrases in text or a file. rearrange text with placeholders, or use regular expressions. text find replace search rename regex placeholders">
+    <a class="tool-link" href="/tools/find-replace/">
+      <h3 class="tool-name">Find and Replace <span class="program"><span class="visually-hidden">– </span>toybox sed</span></h3>
+      <p class="tool-description">Replace words or phrases in text or a file. Rearrange text with placeholders, or use regular expressions.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">find</li><li class="tag">replace</li><li class="tag">search</li><li class="tag">rename</li><li class="tag">regex</li><li class="tag">placeholders</li></ul>
+    </a>
+  </li>
+  <li class="tool" data-search="clean up text toybox sed remove line breaks, empty lines and extra spaces from text copied from pdfs, emails and more. text line breaks empty lines whitespace spaces trim format">
+    <a class="tool-link" href="/tools/clean-text/">
+      <h3 class="tool-name">Clean Up Text <span class="program"><span class="visually-hidden">– </span>toybox sed</span></h3>
+      <p class="tool-description">Remove line breaks, empty lines and extra spaces from text copied from PDFs, emails and more.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">line breaks</li><li class="tag">empty lines</li><li class="tag">whitespace</li><li class="tag">spaces</li><li class="tag">trim</li><li class="tag">format</li></ul>
+    </a>
+  </li>
+  </ul>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Open-source command-line tools and libraries, compiled to WebAssembly. Everything runs in your browser - your files never leave your device.</p>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="mailto:icteridsoftware@gmail.com">Contact</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/licenses/">Open-source licenses</a></li>
+        </ul>
+      </nav>
+      <p class="copyright">© 2026 Icterid Software LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

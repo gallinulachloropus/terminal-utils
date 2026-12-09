@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find and Replace Text Online – Placeholders &amp; Regex</title>
+  <meta name="description" content="Find and replace text online in a file or pasted text. Match whole words, rearrange text with placeholders, or use regex. Free, private, nothing uploaded.">
+  <link rel="icon" href="/favicon.ico" sizes="16x16">
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e1e22" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="terminal-utils">
+  <meta property="og:title" content="Find and Replace Text Online – Placeholders &amp; Regex">
+  <meta property="og:description" content="Find and replace text online in a file or pasted text. Match whole words, rearrange text with placeholders, or use regex. Free, private, nothing uploaded.">
+  <meta property="og:url" content="https://terminal-utils.online/tools/find-replace/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://terminal-utils.online/tools/find-replace/">
+  <meta name="robots" content="max-image-preview:large">
+  <script type="module" src="/tools/find-replace/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://terminal-utils.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Find and Replace",
+            "item": "https://terminal-utils.online/tools/find-replace/"
+          }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Find and Replace",
+        "url": "https://terminal-utils.online/tools/find-replace/",
+        "description": "Find and replace text online in a file or pasted text. Match whole words, rearrange text with placeholders, or use regex. Free, private, nothing uploaded.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and WebAssembly",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="/"><span class="prompt" aria-hidden="true">$ </span>terminal-utils<span class="cursor" aria-hidden="true"></span></a>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/tools/find-replace/" aria-current="page">Find and Replace</a></li>
+  </ol>
+</nav>
+<h1 class="tool-heading">Find and Replace <span class="program"><span class="visually-hidden">– </span>toybox sed</span></h1>
+<p class="lead">Replace words or phrases in text or a file. Use placeholders to rearrange text, like turning "Ada Lovelace" into "Lovelace, Ada". Nothing is uploaded.</p>
+
+<div class="sed-tool">
+  <fieldset class="choice-group">
+    <legend>Find using</legend>
+    <label><input type="radio" name="mode" value="plain" checked> Plain text</label>
+    <label><input type="radio" name="mode" value="placeholders"> Placeholders</label>
+    <label><input type="radio" name="mode" value="regex"> Regular expression</label>
+  </fieldset>
+
+  <div class="field-pair">
+    <div class="field">
+      <label for="find">Find</label>
+      <input id="find" type="text" class="code" value="colour" spellcheck="false" autocapitalize="off" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="replace">Replace with</label>
+      <input id="replace" type="text" class="code" value="color" spellcheck="false" autocapitalize="off" autocomplete="off">
+    </div>
+  </div>
+  <p class="hint" id="placeholder-help" hidden>
+    Name parts of the text in braces and reuse them in the replacement: find <code>{first} {last}</code>
+    and replace with <code>{last}, {first}</code>. A placeholder at the start or end matches one word; one
+    between other text matches everything in between.
+  </p>
+  <p class="hint" id="regex-help" hidden>
+    Extended regular expression. In the replacement, <code>\1</code> to <code>\9</code> insert groups and
+    <code>&amp;</code> inserts the whole match. For whole words, use <code>\&lt;</code> and <code>\&gt;</code>.
+  </p>
+
+  <fieldset class="choice-group">
+    <legend>Options</legend>
+    <label><input type="checkbox" id="match-case"> Match case</label>
+    <label><input type="checkbox" id="whole-words"> Whole words only</label>
+  </fieldset>
+
+  <div class="field-pair">
+    <div class="field">
+      <label for="line-filter">Replace on</label>
+      <select id="line-filter">
+        <option value="all">All lines</option>
+        <option value="containing">Only lines containing…</option>
+        <option value="not-containing">Lines not containing…</option>
+      </select>
+    </div>
+    <div class="field" id="line-filter-field" hidden>
+      <label for="line-filter-text">Text the line contains</label>
+      <input id="line-filter-text" type="text" class="code" spellcheck="false" autocapitalize="off" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="field">
+  <div class="field-header">
+    <label for="input">Input</label>
+    <label class="button secondary file-button">
+      Open file…
+      <input id="file-input" class="visually-hidden" type="file">
+    </label>
+  </div>
+  <textarea id="input" class="code" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+</div>
+
+<div class="field">
+  <div class="field-header">
+    <span class="field-label" id="output-label">Output <span class="exit-status" id="exit-status"></span></span>
+    <button class="button secondary" id="download" type="button" disabled>Download</button>
+  </div>
+  <pre class="code output" id="output" tabindex="0" aria-labelledby="output-label">Loading sed…</pre>
+  <p class="notice" id="notice" hidden></p>
+  <pre class="code stderr" id="stderr" hidden></pre>
+</div>
+</div>
+
+<section class="under-the-hood" aria-labelledby="under-the-hood">
+  <h2 id="under-the-hood">Under the hood</h2>
+  <p class="hint">This tool runs <a href="/tools/sed/">sed</a> in your browser. Here's the equivalent command:</p>
+  <div class="command-line">
+  <code><span class="prompt" aria-hidden="true">$ </span><span id="command">sed</span></code>
+  <button class="button secondary" id="copy-command" type="button">Copy</button>
+</div>
+  <p><a id="open-in-sed" href="/tools/sed/">Open this in the sed editor</a></p>
+</section>
+
+<section class="examples" aria-labelledby="examples-heading">
+  <h2 id="examples-heading">Examples</h2>
+  <p class="hint">Click an example to try it.</p>
+  <ul>
+    <li><button type="button" class="example" data-example data-mode="plain" data-find="colour" data-replace="color" data-input="What colour is it?&#10;The colours are bright and colourful.&#10;">Fix a spelling everywhere <code>colour → color</code></button></li>
+    <li><button type="button" class="example" data-example data-mode="plain" data-whole-words data-find="cat" data-replace="dog" data-input="The cat sat on the mat.&#10;A concatenated category of cats.&#10;">Replace a whole word only <code>cat → dog</code></button></li>
+    <li><button type="button" class="example" data-example data-mode="placeholders" data-find="{first} {last}" data-replace="{last}, {first}" data-input="Ada Lovelace&#10;Alan Turing&#10;Grace Hopper&#10;">Swap first and last names <code>{first} {last} → {last}, {first}</code></button></li>
+    <li><button type="button" class="example" data-example data-mode="placeholders" data-find="{day}/{month}/{year}" data-replace="{year}-{month}-{day}" data-input="Invoice date: 25/12/2026&#10;Due: 24/01/2027&#10;">Reformat dates <code>{day}/{month}/{year} → {year}-{month}-{day}</code></button></li>
+    <li><button type="button" class="example" data-example data-mode="plain" data-find="debug" data-replace="info" data-filter="containing" data-filter-text="[worker]" data-input="[worker] debug: started&#10;[server] debug: listening&#10;[worker] debug: done&#10;">Change only some lines <code>debug → info</code> on lines containing <code>[worker]</code></button></li>
+    <li><button type="button" class="example" data-example data-mode="regex" data-find="[0-9]{3}-[0-9]{4}" data-replace="XXX-XXXX" data-input="Call 555-1234 or 555-9876.&#10;">Hide phone numbers with a regex <code>[0-9]{3}-[0-9]{4}</code></button></li>
+  </ul>
+</section>
+
+<div class="prose about">
+  <section aria-labelledby="placeholders">
+    <h2 id="placeholders">Rearranging text with placeholders</h2>
+    <p>
+      Placeholders let you match text that varies and move it around, without learning regular
+      expressions. Write a name in braces where the varying text goes, then use the same name in the
+      replacement:
+    </p>
+    <ul>
+      <li><code>{first} {last}</code> → <code>{last}, {first}</code> turns "Ada Lovelace" into "Lovelace, Ada".</li>
+      <li><code>{day}/{month}/{year}</code> → <code>{year}-{month}-{day}</code> turns "25/12/2026" into "2026-12-25".</li>
+      <li><code>Dear {name},</code> → <code>Hi {name}!</code> turns "Dear John Smith," into "Hi John Smith!".</li>
+    </ul>
+    <p>
+      A placeholder at the start or end of Find matches a single word. One between other text matches
+      everything up to the next part of the pattern, so <code>{name}</code> in <code>Dear {name},</code>
+      can include spaces. Placeholders need some text between them, and each can appear in Find only
+      once.
+    </p>
+  </section>
+
+  <section aria-labelledby="tips">
+    <h2 id="tips">Good to know</h2>
+    <ul>
+      <li>Replacements work line by line, so Find can't span a line break.</li>
+      <li>With "Match case" off, matching ignores case, but the replacement is inserted exactly as typed.</li>
+      <li>In regular expression mode, the line filter is a regular expression too, and always matches case.</li>
+      <li>Your text never leaves your device. Files up to 10 MB are supported.</li>
+    </ul>
+  </section>
+</div>
+<section class="related-tools" aria-labelledby="related-tools">
+  <h2 id="related-tools">More tools</h2>
+  <ul class="tool-list">
+  <li class="tool" data-search="sed stream editor toybox sed run sed scripts on text and see the output as you type. find and replace, delete lines, and more. text regex find replace sed unix command-line">
+    <a class="tool-link" href="/tools/sed/">
+      <h3 class="tool-name">sed Stream Editor <span class="program"><span class="visually-hidden">– </span>toybox sed</span></h3>
+      <p class="tool-description">Run sed scripts on text and see the output as you type. Find and replace, delete lines, and more.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">regex</li><li class="tag">find</li><li class="tag">replace</li><li class="tag">sed</li><li class="tag">unix</li><li class="tag">command-line</li></ul>
+    </a>
+  </li>
+  <li class="tool" data-search="clean up text toybox sed remove line breaks, empty lines and extra spaces from text copied from pdfs, emails and more. text line breaks empty lines whitespace spaces trim format">
+    <a class="tool-link" href="/tools/clean-text/">
+      <h3 class="tool-name">Clean Up Text <span class="program"><span class="visually-hidden">– </span>toybox sed</span></h3>
+      <p class="tool-description">Remove line breaks, empty lines and extra spaces from text copied from PDFs, emails and more.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">line breaks</li><li class="tag">empty lines</li><li class="tag">whitespace</li><li class="tag">spaces</li><li class="tag">trim</li><li class="tag">format</li></ul>
+    </a>
+  </li>
+  <li class="tool" data-search="heic converter libheif convert iphone heic photos to jpeg, png or webp. image photo heic heif jpeg png webp convert">
+    <a class="tool-link" href="/tools/heic/">
+      <h3 class="tool-name">HEIC Converter <span class="program"><span class="visually-hidden">– </span>libheif</span></h3>
+      <p class="tool-description">Convert iPhone HEIC photos to JPEG, PNG or WebP.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">image</li><li class="tag">photo</li><li class="tag">heic</li><li class="tag">heif</li><li class="tag">jpeg</li><li class="tag">png</li><li class="tag">webp</li><li class="tag">convert</li></ul>
+    </a>
+  </li>
+  </ul>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Open-source command-line tools and libraries, compiled to WebAssembly. Everything runs in your browser - your files never leave your device.</p>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="mailto:icteridsoftware@gmail.com">Contact</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/licenses/">Open-source licenses</a></li>
+        </ul>
+      </nav>
+      <p class="copyright">© 2026 Icterid Software LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

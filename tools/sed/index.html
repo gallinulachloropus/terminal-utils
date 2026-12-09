@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sed Online – Test sed Commands in Your Browser</title>
+  <meta name="description" content="Run and test sed commands online. Real sed (toybox) compiled to WebAssembly, with live output as you type. Supports -n, -E and GNU-style scripts.">
+  <link rel="icon" href="/favicon.ico" sizes="16x16">
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e1e22" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="terminal-utils">
+  <meta property="og:title" content="sed Online – Test sed Commands in Your Browser">
+  <meta property="og:description" content="Run and test sed commands online. Real sed (toybox) compiled to WebAssembly, with live output as you type. Supports -n, -E and GNU-style scripts.">
+  <meta property="og:url" content="https://terminal-utils.online/tools/sed/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://terminal-utils.online/tools/sed/">
+  <meta name="robots" content="max-image-preview:large">
+  <script type="module" src="/tools/sed/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://terminal-utils.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "sed Stream Editor",
+            "item": "https://terminal-utils.online/tools/sed/"
+          }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "sed Stream Editor",
+        "url": "https://terminal-utils.online/tools/sed/",
+        "description": "Run and test sed commands online. Real sed (toybox) compiled to WebAssembly, with live output as you type. Supports -n, -E and GNU-style scripts.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and WebAssembly",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="/"><span class="prompt" aria-hidden="true">$ </span>terminal-utils<span class="cursor" aria-hidden="true"></span></a>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/tools/sed/" aria-current="page">sed Stream Editor</a></li>
+  </ol>
+</nav>
+<h1 class="tool-heading">sed Stream Editor <span class="program"><span class="visually-hidden">– </span>toybox sed</span></h1>
+<p class="lead">Edit text with sed scripts and see the output as you type. This is real sed, compiled to WebAssembly and running in your browser.</p>
+
+<div class="sed-tool">
+  <div class="field">
+    <label for="script">Script</label>
+    <textarea id="script" class="code" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="script-hint">s/world/sed/g</textarea>
+    <p class="hint" id="script-hint">For example <code>s/old/new/g</code>. Separate commands with <code>;</code> or new lines.</p>
+  </div>
+
+  <fieldset class="choice-group">
+    <legend>Options</legend>
+    <label><input type="checkbox" id="flag-n"> <code>-n</code> Only print lines the script prints</label>
+    <label><input type="checkbox" id="flag-e"> <code>-E</code> Extended regular expressions</label>
+  </fieldset>
+
+  <div class="command-line">
+  <code><span class="prompt" aria-hidden="true">$ </span><span id="command">sed</span></code>
+  <button class="button secondary" id="copy-command" type="button">Copy</button>
+</div>
+
+  <div class="field">
+  <div class="field-header">
+    <label for="input">Input</label>
+    <label class="button secondary file-button">
+      Open file…
+      <input id="file-input" class="visually-hidden" type="file">
+    </label>
+  </div>
+  <textarea id="input" class="code" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+</div>
+
+<div class="field">
+  <div class="field-header">
+    <span class="field-label" id="output-label">Output <span class="exit-status" id="exit-status"></span></span>
+    <button class="button secondary" id="download" type="button" disabled>Download</button>
+  </div>
+  <pre class="code output" id="output" tabindex="0" aria-labelledby="output-label">Loading sed…</pre>
+  <p class="notice" id="notice" hidden></p>
+  <pre class="code stderr" id="stderr" hidden></pre>
+</div>
+</div>
+
+<section class="examples" aria-labelledby="examples-heading">
+  <h2 id="examples-heading">Examples</h2>
+  <p class="hint">Click an example to load it into the editor.</p>
+  <ul>
+    <li><button type="button" class="example" data-example data-script="s/cat/dog/g" data-input="The cat sat on the mat.&#10;One cat, two cats.&#10;">Replace every match <code>s/cat/dog/g</code></button></li>
+    <li><button type="button" class="example" data-example data-script="/^#/d;/^$/d" data-input="# Server settings&#10;host = example.com&#10;&#10;# Port to listen on&#10;port = 8080&#10;">Remove comments and blank lines <code>/^#/d;/^$/d</code></button></li>
+    <li><button type="button" class="example" data-example data-flags="n" data-script="2,4p" data-input="line 1&#10;line 2&#10;line 3&#10;line 4&#10;line 5&#10;">Print a range of lines <code>-n 2,4p</code></button></li>
+    <li><button type="button" class="example" data-example data-flags="nE" data-script="s/^port *= *//p" data-input="host = example.com&#10;port = 8080&#10;debug = false&#10;">Extract a setting's value <code>-nE 's/^port *= *//p'</code></button></li>
+    <li><button type="button" class="example" data-example data-flags="E" data-script="s/(\w+) (\w+)/\2, \1/" data-input="Ada Lovelace&#10;Alan Turing&#10;Grace Hopper&#10;">Swap words with groups <code>-E 's/(\w+) (\w+)/\2, \1/'</code></button></li>
+    <li><button type="button" class="example" data-example data-script="s/^[ \t]*//;s/[ \t]*$//" data-input="   indented line&#10;trailing spaces    &#10;	tabbed	&#10;">Trim whitespace <code>'s/^[ \t]*//;s/[ \t]*$//'</code></button></li>
+    <li><button type="button" class="example" data-example data-script="1!G;h;$!d" data-input="first&#10;second&#10;third&#10;">Reverse the order of lines <code>1!G;h;$!d</code></button></li>
+    <li><button type="button" class="example" data-example data-script="s/,/\n/g" data-input="apples,bananas,cherries&#10;">Split on commas <code>s/,/\n/g</code></button></li>
+  </ul>
+</section>
+
+<div class="prose about">
+  <section aria-labelledby="reference">
+    <h2 id="reference">sed quick reference</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Script</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>s/re/text/</code></td><td>Replace the first match on each line</td></tr>
+          <tr><td><code>s/re/text/g</code></td><td>Replace every match</td></tr>
+          <tr><td><code>s/re/text/I</code></td><td>Match regardless of case</td></tr>
+          <tr><td><code>/re/d</code></td><td>Delete lines that match</td></tr>
+          <tr><td><code>/re/!d</code></td><td>Delete lines that don't match (keep only matches)</td></tr>
+          <tr><td><code>-n /re/p</code></td><td>Print only matching lines, like <code>grep</code></td></tr>
+          <tr><td><code>-n 5,10p</code></td><td>Print lines 5 to 10</td></tr>
+          <tr><td><code>1d</code>, <code>$d</code></td><td>Delete the first or last line</td></tr>
+          <tr><td><code>5q</code></td><td>Print the first 5 lines, then stop, like <code>head</code></td></tr>
+          <tr><td><code>y/abc/xyz/</code></td><td>Replace characters one for one</td></tr>
+          <tr><td><code>a text</code>, <code>i text</code></td><td>Add a line after or before each line</td></tr>
+          <tr><td><code>=</code></td><td>Print the line number</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      In replacements, <code>&amp;</code> is the whole match, <code>\1</code> to <code>\9</code> are
+      groups, and <code>\n</code> is a newline. Without <code>-E</code>, groups and repetition are
+      written <code>\( \)</code>, <code>\{ \}</code>, <code>\+</code> and <code>\?</code>. With
+      <code>-E</code>, drop the backslashes.
+    </p>
+  </section>
+
+  <section aria-labelledby="how-it-works">
+    <h2 id="how-it-works">How it works: toybox sed in your browser</h2>
+    <p>
+      This page runs the sed from <a href="https://landley.net/toybox/">toybox</a>, the
+      command-line toolkit used by Android, compiled from C to WebAssembly with Emscripten. It
+      follows the POSIX standard and supports the common GNU extensions, such as <code>-E</code>,
+      the <code>I</code> flag, <code>\+</code> and <code>\n</code> in replacements. The command
+      shown above the input is the equivalent you'd run in a terminal.
+    </p>
+  </section>
+
+  <section aria-labelledby="simpler-tools">
+    <h2 id="simpler-tools">Simpler tools built on sed</h2>
+    <p>For common jobs, these tools build the sed script for you:</p>
+    <ul>
+      <li><a href="/tools/find-replace/">Find and Replace</a>, with placeholders for rearranging text</li>
+      <li><a href="/tools/clean-text/">Clean Up Text</a>, to remove line breaks, empty lines and extra spaces</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">Private by design</h2>
+    <p>Your text and files never leave your device. sed runs entirely in your browser.</p>
+  </section>
+
+  <section aria-labelledby="notes">
+    <h2 id="notes">Good to know</h2>
+    <ul>
+      <li>For word boundaries, use <code>\&lt;</code> and <code>\&gt;</code>. The GNU <code>\b</code> isn't supported.</li>
+      <li>There's no file system, so the <code>r</code> and <code>w</code> commands read and write nothing. Use Download to save the output.</li>
+      <li>Scripts are stopped after 5 seconds or 16 MB of output, which catches accidental infinite loops.</li>
+    </ul>
+  </section>
+</div>
+<section class="related-tools" aria-labelledby="related-tools">
+  <h2 id="related-tools">More tools</h2>
+  <ul class="tool-list">
+  <li class="tool" data-search="find and replace toybox sed replace words or phrases in text or a file. rearrange text with placeholders, or use regular expressions. text find replace search rename regex placeholders">
+    <a class="tool-link" href="/tools/find-replace/">
+      <h3 class="tool-name">Find and Replace <span class="program"><span class="visually-hidden">– </span>toybox sed</span></h3>
+      <p class="tool-description">Replace words or phrases in text or a file. Rearrange text with placeholders, or use regular expressions.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">find</li><li class="tag">replace</li><li class="tag">search</li><li class="tag">rename</li><li class="tag">regex</li><li class="tag">placeholders</li></ul>
+    </a>
+  </li>
+  <li class="tool" data-search="clean up text toybox sed remove line breaks, empty lines and extra spaces from text copied from pdfs, emails and more. text line breaks empty lines whitespace spaces trim format">
+    <a class="tool-link" href="/tools/clean-text/">
+      <h3 class="tool-name">Clean Up Text <span class="program"><span class="visually-hidden">– </span>toybox sed</span></h3>
+      <p class="tool-description">Remove line breaks, empty lines and extra spaces from text copied from PDFs, emails and more.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">line breaks</li><li class="tag">empty lines</li><li class="tag">whitespace</li><li class="tag">spaces</li><li class="tag">trim</li><li class="tag">format</li></ul>
+    </a>
+  </li>
+  <li class="tool" data-search="heic converter libheif convert iphone heic photos to jpeg, png or webp. image photo heic heif jpeg png webp convert">
+    <a class="tool-link" href="/tools/heic/">
+      <h3 class="tool-name">HEIC Converter <span class="program"><span class="visually-hidden">– </span>libheif</span></h3>
+      <p class="tool-description">Convert iPhone HEIC photos to JPEG, PNG or WebP.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">image</li><li class="tag">photo</li><li class="tag">heic</li><li class="tag">heif</li><li class="tag">jpeg</li><li class="tag">png</li><li class="tag">webp</li><li class="tag">convert</li></ul>
+    </a>
+  </li>
+  </ul>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Open-source command-line tools and libraries, compiled to WebAssembly. Everything runs in your browser - your files never leave your device.</p>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="mailto:icteridsoftware@gmail.com">Contact</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/licenses/">Open-source licenses</a></li>
+        </ul>
+      </nav>
+      <p class="copyright">© 2026 Icterid Software LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
