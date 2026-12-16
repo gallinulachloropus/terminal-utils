@@ -206,7 +206,22 @@ main.container {
 
 .prose h2 { font-size: 1.25rem; margin-top: 28px; }
 .prose h3 { font-size: 1.05rem; margin: 20px 0 4px; }
+.prose h4 { font-size: 1rem; margin: 16px 0 4px; }
 .prose p { margin-top: 0; }
+
+/* Long legal text (privacy policy): contents list and "#" links to each section. */
+.policy { overflow-wrap: anywhere; }
+.policy li > p { margin-bottom: 6px; }
+.policy .toc-list { padding-left: 20px; }
+.policy > .toc-list { padding-left: 0; list-style: none; }
+.heading-anchor {
+  margin-left: 6px;
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+}
+:is(h2, h3, h4):hover > .heading-anchor, .heading-anchor:focus-visible { opacity: 1; }
 .about { margin-top: 48px; }
 
 /* Form controls */
