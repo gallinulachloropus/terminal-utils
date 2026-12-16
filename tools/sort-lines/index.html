@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sort Lines Online: Alphabetize, Sort Numbers &amp; Dedupe</title>
+  <meta name="description" content="Sort lines of text online: alphabetize a list, sort numbers, sort file names naturally, remove duplicates or sort a CSV by column. Nothing is uploaded.">
+  <link rel="icon" href="/favicon.ico" sizes="16x16">
+  <!-- Dark is the default; apply a saved choice before first paint so the page doesn't flash. -->
+  <script>try { var t = localStorage.getItem('theme'); if (t === 'light') document.documentElement.dataset.theme = t; else if (t === 'system') delete document.documentElement.dataset.theme; } catch (e) {}</script>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/theme.js"></script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e1e22" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="terminal-utils">
+  <meta property="og:title" content="Sort Lines Online: Alphabetize, Sort Numbers &amp; Dedupe">
+  <meta property="og:description" content="Sort lines of text online: alphabetize a list, sort numbers, sort file names naturally, remove duplicates or sort a CSV by column. Nothing is uploaded.">
+  <meta property="og:url" content="https://terminal-utils.online/tools/sort-lines/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://terminal-utils.online/tools/sort-lines/">
+  <meta name="robots" content="max-image-preview:large">
+  <script type="module" src="/tools/sort-lines/main.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8842213631414111" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://terminal-utils.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Sort Lines",
+            "item": "https://terminal-utils.online/tools/sort-lines/"
+          }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Sort Lines",
+        "url": "https://terminal-utils.online/tools/sort-lines/",
+        "description": "Sort lines of text online: alphabetize a list, sort numbers, sort file names naturally, remove duplicates or sort a CSV by column. Nothing is uploaded.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and WebAssembly",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="/"><span class="prompt" aria-hidden="true">$ </span>terminal-utils<span class="cursor" aria-hidden="true"></span></a>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/tools/sort-lines/" aria-current="page">Sort Lines</a></li>
+  </ol>
+</nav>
+<h1 class="tool-heading">Sort Lines <span class="program"><span class="visually-hidden">– </span>toybox sort</span></h1>
+<p class="lead">Sort a list alphabetically, by number or naturally, remove duplicate lines, or sort a CSV by one of its columns. Nothing is uploaded.</p>
+
+<div class="text-tool">
+  <div class="option-grid">
+    <fieldset class="choice-group stacked">
+      <legend>Sort order</legend>
+      <label><input type="radio" name="order" value="alphabetical" checked> Alphabetical (A to Z)</label>
+      <label><input type="radio" name="order" value="numeric"> Numeric (2 before 10)</label>
+      <label><input type="radio" name="order" value="natural"> Natural (file2 before file10)</label>
+    </fieldset>
+
+    <fieldset class="choice-group stacked">
+      <legend>Options</legend>
+      <label><input type="checkbox" id="reverse"> Reverse order</label>
+      <label><input type="checkbox" id="ignore-case" checked> Ignore case</label>
+      <label><input type="checkbox" id="unique"> Remove duplicates</label>
+      <label><input type="checkbox" id="leading-spaces"> Ignore spaces at the start</label>
+    </fieldset>
+  </div>
+
+  <div class="field-pair">
+    <div class="field">
+      <label for="sort-by">Sort by</label>
+      <select id="sort-by">
+        <option value="line">Whole line</option>
+        <option value="column">A column…</option>
+      </select>
+    </div>
+    <div class="contents" id="column-fields" hidden>
+      <div class="field">
+        <label for="column">Column number</label>
+        <input id="column" type="number" min="1" max="99" value="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="separator">Columns separated by</label>
+        <select id="separator">
+          <option value="whitespace">Spaces or tabs</option>
+          <option value=",">Commas (CSV)</option>
+          <option value="&#9;">Tabs only (TSV)</option>
+          <option value=";">Semicolons</option>
+          <option value="|">Pipes (|)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <p class="hint" id="options-note" hidden></p>
+
+  <div class="field">
+  <div class="field-header">
+    <label for="input">Input</label>
+    <label class="button secondary file-button">
+      Open file…
+      <input id="file-input" class="visually-hidden" type="file">
+    </label>
+  </div>
+  <textarea id="input" class="code" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+</div>
+
+  <div class="field">
+  <div class="field-header">
+    <span class="field-label" id="output-label">Output <span class="exit-status" id="exit-status"></span></span>
+    <button class="button secondary" id="download" type="button" disabled>Download</button>
+  </div>
+  <pre class="code output" id="output" tabindex="0" aria-labelledby="output-label">Loading…</pre>
+  <p class="notice" id="notice" hidden></p>
+  <pre class="code stderr" id="stderr" hidden></pre>
+</div>
+</div>
+
+<section class="under-the-hood" aria-labelledby="under-the-hood">
+  <h2 id="under-the-hood">Under the hood</h2>
+  <p class="hint">This tool runs toybox <code>sort</code> in your browser. Here's the equivalent command:</p>
+  <div class="command-line">
+  <code><span class="prompt" aria-hidden="true">$ </span><span id="command"></span></code>
+  <button class="button secondary" id="copy-command" type="button">Copy</button>
+</div>
+</section>
+
+<section class="examples" aria-labelledby="examples-heading">
+  <h2 id="examples-heading">Examples</h2>
+  <p class="hint">Click an example to try it.</p>
+  <ul>
+    <li><button type="button" class="example" data-example data-ignore-case data-input="Grace Hopper&#10;alan Turing&#10;Ada Lovelace&#10;Linus Torvalds&#10;Margaret Hamilton&#10;">Alphabetize a list of names <code>sort -f</code></button></li>
+    <li><button type="button" class="example" data-example data-order="numeric" data-input="10&#10;9&#10;100&#10;-5&#10;2.5&#10;25&#10;">Sort numbers from smallest to largest <code>sort -n</code></button></li>
+    <li><button type="button" class="example" data-example data-order="natural" data-input="photo10.jpg&#10;photo2.jpg&#10;photo1.jpg&#10;photo21.jpg&#10;photo3.jpg&#10;">Sort file names the way people count <code>sort -V</code></button></li>
+    <li><button type="button" class="example" data-example data-ignore-case data-unique data-input="ada@example.com&#10;grace@example.com&#10;Ada@example.com&#10;alan@example.com&#10;grace@example.com&#10;">Remove duplicate lines from a list <code>sort -f -u</code></button></li>
+    <li><button type="button" class="example" data-example data-order="numeric" data-reverse data-column="3" data-separator="," data-input="Ada,Engineering,92&#10;Grace,Research,87&#10;Alan,Research,95&#10;Linus,Engineering,78&#10;">Sort a CSV by its third column, highest first <code>sort -n -r -t , -k 3,3</code></button></li>
+    <li><button type="button" class="example" data-example data-reverse data-ignore-case data-input="apple&#10;Cherry&#10;banana&#10;date&#10;">Sort in reverse, Z to A <code>sort -f -r</code></button></li>
+  </ul>
+</section>
+
+<div class="prose about">
+  <section aria-labelledby="sort-orders">
+    <h2 id="sort-orders">Alphabetical, numeric or natural order</h2>
+    <p>The order you need depends on what's in the list:</p>
+    <ul>
+      <li>
+        <strong>Alphabetical</strong> compares lines character by character, which is right for words
+        and names. Numbers sort by their first digit, so 10 comes before 9.
+      </li>
+      <li>
+        <strong>Numeric</strong> reads the number at the start of each line, so 9 comes before 10.
+        Negative numbers and decimals work. Lines that don't start with a number count as zero.
+      </li>
+      <li>
+        <strong>Natural</strong> sorts text alphabetically but numbers inside it by value, so
+        photo2.jpg comes before photo10.jpg and version 1.9 before 1.10. It always matches case, so
+        capital letters come first.
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="columns">
+    <h2 id="columns">Sorting a CSV or table by a column</h2>
+    <p>
+      Choose "A column…" under "Sort by", then pick the column number and what separates the
+      columns. Commas suit CSV files exported from spreadsheets, and tabs suit text copied straight
+      from a spreadsheet. Combine it with Numeric and Reverse to rank rows by a score or price,
+      highest first.
+    </p>
+    <p>
+      A header row is sorted along with everything else, so remove it first and add it back
+      afterwards. Quoted CSV values that contain commas aren't treated as one column.
+    </p>
+  </section>
+
+  <section aria-labelledby="duplicates">
+    <h2 id="duplicates">Removing duplicate lines</h2>
+    <p>
+      "Remove duplicates" keeps one copy of each line. With "Ignore case" on, lines that differ
+      only in upper and lower case count as duplicates too. When sorting by a column, lines with the
+      same value in that column count as duplicates, even if the rest of the line differs.
+    </p>
+  </section>
+
+  <section aria-labelledby="tips">
+    <h2 id="tips">Good to know</h2>
+    <ul>
+      <li>With "Ignore case" off, all capital letters sort before lowercase ones, so "Zebra" comes before "apple".</li>
+      <li>Accented letters sort after Z, because lines are compared by their character codes.</li>
+      <li>Your text never leaves your device. Files up to 10 MB are supported.</li>
+    </ul>
+  </section>
+</div>
+<section class="related-tools" aria-labelledby="related-tools">
+  <h2 id="related-tools">More tools</h2>
+  <ul class="tool-list">
+  <li class="tool" data-search="heic converter libheif convert iphone heic photos to jpeg, png or webp. image photo heic heif jpeg png webp convert">
+    <a class="tool-link" href="/tools/heic/">
+      <h3 class="tool-name">HEIC Converter <span class="program"><span class="visually-hidden">– </span>libheif</span></h3>
+      <p class="tool-description">Convert iPhone HEIC photos to JPEG, PNG or WebP.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">image</li><li class="tag">photo</li><li class="tag">heic</li><li class="tag">heif</li><li class="tag">jpeg</li><li class="tag">png</li><li class="tag">webp</li><li class="tag">convert</li></ul>
+    </a>
+  </li>
+  <li class="tool" data-search="sed stream editor toybox sed run sed scripts on text and see the output as you type. find and replace, delete lines, and more. text regex find replace sed unix command-line">
+    <a class="tool-link" href="/tools/sed/">
+      <h3 class="tool-name">sed Stream Editor <span class="program"><span class="visually-hidden">– </span>toybox sed</span></h3>
+      <p class="tool-description">Run sed scripts on text and see the output as you type. Find and replace, delete lines, and more.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">regex</li><li class="tag">find</li><li class="tag">replace</li><li class="tag">sed</li><li class="tag">unix</li><li class="tag">command-line</li></ul>
+    </a>
+  </li>
+  <li class="tool" data-search="find and replace toybox sed replace words or phrases in text or a file. rearrange text with placeholders, or use regular expressions. text find replace search rename regex placeholders">
+    <a class="tool-link" href="/tools/find-replace/">
+      <h3 class="tool-name">Find and Replace <span class="program"><span class="visually-hidden">– </span>toybox sed</span></h3>
+      <p class="tool-description">Replace words or phrases in text or a file. Rearrange text with placeholders, or use regular expressions.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">find</li><li class="tag">replace</li><li class="tag">search</li><li class="tag">rename</li><li class="tag">regex</li><li class="tag">placeholders</li></ul>
+    </a>
+  </li>
+  <li class="tool" data-search="clean up text toybox sed remove line breaks, empty lines and extra spaces from text copied from pdfs, emails and more. text line breaks empty lines whitespace spaces trim format">
+    <a class="tool-link" href="/tools/clean-text/">
+      <h3 class="tool-name">Clean Up Text <span class="program"><span class="visually-hidden">– </span>toybox sed</span></h3>
+      <p class="tool-description">Remove line breaks, empty lines and extra spaces from text copied from PDFs, emails and more.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">line breaks</li><li class="tag">empty lines</li><li class="tag">whitespace</li><li class="tag">spaces</li><li class="tag">trim</li><li class="tag">format</li></ul>
+    </a>
+  </li>
+  <li class="tool" data-search="extract columns toybox cut keep only the columns you need from csv, tsv or delimited text, reorder them, or cut characters by position. text csv tsv columns fields extract cut">
+    <a class="tool-link" href="/tools/extract-columns/">
+      <h3 class="tool-name">Extract Columns <span class="program"><span class="visually-hidden">– </span>toybox cut</span></h3>
+      <p class="tool-description">Keep only the columns you need from CSV, TSV or delimited text, reorder them, or cut characters by position.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">csv</li><li class="tag">tsv</li><li class="tag">columns</li><li class="tag">fields</li><li class="tag">extract</li><li class="tag">cut</li></ul>
+    </a>
+  </li>
+  <li class="tool" data-search="word counter toybox wc count words, characters, lines and bytes in text or a file as you type, with reading time. text words characters lines count length reading time">
+    <a class="tool-link" href="/tools/word-counter/">
+      <h3 class="tool-name">Word Counter <span class="program"><span class="visually-hidden">– </span>toybox wc</span></h3>
+      <p class="tool-description">Count words, characters, lines and bytes in text or a file as you type, with reading time.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">words</li><li class="tag">characters</li><li class="tag">lines</li><li class="tag">count</li><li class="tag">length</li><li class="tag">reading time</li></ul>
+    </a>
+  </li>
+  <li class="tool" data-search="checksum calculator toybox sha256sum calculate the sha-256, sha-1 or md5 checksum of a file or text, and verify a download against its published hash. file checksum hash sha256 md5 sha1 verify">
+    <a class="tool-link" href="/tools/checksum/">
+      <h3 class="tool-name">Checksum Calculator <span class="program"><span class="visually-hidden">– </span>toybox sha256sum</span></h3>
+      <p class="tool-description">Calculate the SHA-256, SHA-1 or MD5 checksum of a file or text, and verify a download against its published hash.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">file</li><li class="tag">checksum</li><li class="tag">hash</li><li class="tag">sha256</li><li class="tag">md5</li><li class="tag">sha1</li><li class="tag">verify</li></ul>
+    </a>
+  </li>
+  </ul>
+</section>
+  </main>
+<aside class="ad container" aria-label="Advertisement">
+  <p class="ad-label">Advertisement</p>
+  <!-- t-uo Footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8842213631414111" data-ad-slot="7893845889"
+       data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Open-source command-line tools and libraries, compiled to WebAssembly. Everything runs in your browser - your files never leave your device.</p>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="mailto:icteridsoftware@gmail.com">Contact</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><a href="/licenses/">Open-source licenses</a></li>
+        </ul>
+      </nav>
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 Icterid Software LLC</p>
+        <label class="theme-picker" hidden>Theme
+          <select id="theme-select">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

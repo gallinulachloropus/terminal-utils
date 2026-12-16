@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open-Source Licenses – terminal-utils</title>
   <meta name="description" content="Licenses and full source code for the open-source software compiled to WebAssembly on terminal-utils: libheif, libde265 (LGPL-3.0) and toybox (0BSD).">
   <link rel="icon" href="/favicon.ico" sizes="16x16">
-  <!-- Apply a saved theme before first paint so the page doesn't flash. -->
-  <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <!-- Dark is the default; apply a saved choice before first paint so the page doesn't flash. -->
+  <script>try { var t = localStorage.getItem('theme'); if (t === 'light') document.documentElement.dataset.theme = t; else if (t === 'system') delete document.documentElement.dataset.theme; } catch (e) {}</script>
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/theme.js"></script>
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -97,29 +97,31 @@
     </p>
   </section>
 
-  <section aria-labelledby="sed">
-    <h2 id="sed">sed Stream Editor</h2>
+  <section aria-labelledby="toybox">
+    <h2 id="toybox">Text tools and Checksum Calculator</h2>
     <p>
-      sed is toybox's implementation, compiled unmodified to WebAssembly
-      (<code>/tools/sed/sed.wasm</code>). Toybox is released under the Zero-Clause BSD license.
+      sed Stream Editor, Find and Replace, Clean Up Text, Sort Lines, Extract Columns, Word Counter
+      and Checksum Calculator run commands from toybox (sed, sort, cut, wc, md5sum and the sha*sum
+      commands), compiled unmodified to a single WebAssembly module
+      (<code>/toybox/toybox.wasm</code>). Toybox is released under the Zero-Clause BSD license.
     </p>
 
     <h3>toybox</h3>
     <p>
       Copyright © 2006, 2019 Rob Landley.
       <a href="https://landley.net/toybox/">Project page<span class="visually-hidden"> for toybox</span></a> ·
-      <a href="/third-party/sed/toybox-LICENSE.txt">License<span class="visually-hidden"> for toybox</span></a> ·
-      <a href="/third-party/sed/toybox-0.8.15.tar.gz">Source<span class="visually-hidden"> code for toybox</span> (0.8.15, tar.gz)</a>
+      <a href="/third-party/toybox/toybox-LICENSE.txt">License<span class="visually-hidden"> for toybox</span></a> ·
+      <a href="/third-party/toybox/toybox-0.8.15.tar.gz">Source<span class="visually-hidden"> code for toybox</span> (0.8.15, tar.gz)</a>
     </p>
 
     <h3>Build files</h3>
     <p>
       The build script and the compatibility headers that fill in Linux APIs WebAssembly lacks:
-      <a href="/third-party/sed/build.sh">build.sh</a> ·
-      <a href="/third-party/sed/compat/emscripten-compat.h">emscripten-compat.h</a> ·
-      <a href="/third-party/sed/compat/sys/inotify.h">sys/inotify.h</a> ·
-      <a href="/third-party/sed/compat/sys/swap.h">sys/swap.h</a> ·
-      <a href="/third-party/sed/compat/sys/personality.h">sys/personality.h</a>.
+      <a href="/third-party/toybox/build.sh">build.sh</a> ·
+      <a href="/third-party/toybox/compat/emscripten-compat.h">emscripten-compat.h</a> ·
+      <a href="/third-party/toybox/compat/sys/inotify.h">sys/inotify.h</a> ·
+      <a href="/third-party/toybox/compat/sys/swap.h">sys/swap.h</a> ·
+      <a href="/third-party/toybox/compat/sys/personality.h">sys/personality.h</a>.
     </p>
   </section>
 </div>
@@ -138,6 +140,7 @@
         <ul class="footer-links">
           <li><a href="mailto:icteridsoftware@gmail.com">Contact</a></li>
           <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
           <li><a href="/licenses/">Open-source licenses</a></li>
         </ul>
       </nav>

@@ -1,13 +1,14 @@
 /**
- * Runs sed in a background worker, one pipeline at a time. Starting a new run
- * cancels the previous one, and a run that exceeds the timeout is stopped by
- * terminating the worker (WebAssembly can't be interrupted any other way).
+ * Runs toybox in a background worker, one pipeline at a time. Starting a new
+ * run cancels the previous one, and a run that exceeds the timeout is stopped
+ * by terminating the worker (WebAssembly can't be interrupted any other way).
  */
-export class SedRunner {
+export class ToyboxRunner {
     timeoutMs;
     worker = null;
     pending = null;
     nextId = 1;
+    /** timeoutMs: null for no time limit (the page should offer a way to cancel). */
     constructor(timeoutMs = 5000) {
         this.timeoutMs = timeoutMs;
     }
@@ -17,10 +18,11 @@ export class SedRunner {
         const worker = (this.worker ??= this.createWorker());
         const id = this.nextId++;
         return new Promise((resolve) => {
-            const timer = window.setTimeout(() => this.finish({ status: 'timeout' }, true), this.timeoutMs);
+            const timer = this.timeoutMs === null ? 0 : window.setTimeout(() => this.finish({ status: 'timeout' }, true), this.timeoutMs);
             this.pending = { id, resolve, timer };
             const req = { id, stages, input };
-            worker.postMessage(req, [input.buffer]);
+            // Bytes are moved to the worker; a File is passed by reference, not copied.
+            worker.postMessage(req, input instanceof File ? [] : [input.buffer]);
         });
     }
     /** Abandons the run in progress, if any. */
@@ -39,7 +41,7 @@ export class SedRunner {
                 : { status: 'error', message: res.error });
         };
         worker.onerror = (event) => {
-            this.finish({ status: 'error', message: event.message || 'sed stopped unexpectedly' }, true);
+            this.finish({ status: 'error', message: event.message || 'The command stopped unexpectedly' }, true);
         };
         return worker;
     }
@@ -56,4 +58,4 @@ export class SedRunner {
         }
     }
 }
-//# sourceMappingURL=sed-runner.js.map
+//# sourceMappingURL=toybox-runner.js.map

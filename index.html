@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Command-Line Tools Compiled to WebAssembly – terminal-utils</title>
   <meta name="description" content="Open-source command-line tools and libraries like libheif, compiled to WebAssembly so they run in your browser. Free, private, nothing uploaded.">
   <link rel="icon" href="/favicon.ico" sizes="16x16">
-  <!-- Apply a saved theme before first paint so the page doesn't flash. -->
-  <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <!-- Dark is the default; apply a saved choice before first paint so the page doesn't flash. -->
+  <script>try { var t = localStorage.getItem('theme'); if (t === 'light') document.documentElement.dataset.theme = t; else if (t === 'system') delete document.documentElement.dataset.theme; } catch (e) {}</script>
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/theme.js"></script>
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -89,6 +89,34 @@
       <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">line breaks</li><li class="tag">empty lines</li><li class="tag">whitespace</li><li class="tag">spaces</li><li class="tag">trim</li><li class="tag">format</li></ul>
     </a>
   </li>
+  <li class="tool" data-search="sort lines toybox sort sort lines alphabetically, numerically or naturally. reverse the order, remove duplicates, or sort a csv by column. text sort alphabetize order numbers duplicates csv">
+    <a class="tool-link" href="/tools/sort-lines/">
+      <h2 class="tool-name">Sort Lines <span class="program"><span class="visually-hidden">– </span>toybox sort</span></h2>
+      <p class="tool-description">Sort lines alphabetically, numerically or naturally. Reverse the order, remove duplicates, or sort a CSV by column.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">sort</li><li class="tag">alphabetize</li><li class="tag">order</li><li class="tag">numbers</li><li class="tag">duplicates</li><li class="tag">csv</li></ul>
+    </a>
+  </li>
+  <li class="tool" data-search="extract columns toybox cut keep only the columns you need from csv, tsv or delimited text, reorder them, or cut characters by position. text csv tsv columns fields extract cut">
+    <a class="tool-link" href="/tools/extract-columns/">
+      <h2 class="tool-name">Extract Columns <span class="program"><span class="visually-hidden">– </span>toybox cut</span></h2>
+      <p class="tool-description">Keep only the columns you need from CSV, TSV or delimited text, reorder them, or cut characters by position.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">csv</li><li class="tag">tsv</li><li class="tag">columns</li><li class="tag">fields</li><li class="tag">extract</li><li class="tag">cut</li></ul>
+    </a>
+  </li>
+  <li class="tool" data-search="word counter toybox wc count words, characters, lines and bytes in text or a file as you type, with reading time. text words characters lines count length reading time">
+    <a class="tool-link" href="/tools/word-counter/">
+      <h2 class="tool-name">Word Counter <span class="program"><span class="visually-hidden">– </span>toybox wc</span></h2>
+      <p class="tool-description">Count words, characters, lines and bytes in text or a file as you type, with reading time.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">words</li><li class="tag">characters</li><li class="tag">lines</li><li class="tag">count</li><li class="tag">length</li><li class="tag">reading time</li></ul>
+    </a>
+  </li>
+  <li class="tool" data-search="checksum calculator toybox sha256sum calculate the sha-256, sha-1 or md5 checksum of a file or text, and verify a download against its published hash. file checksum hash sha256 md5 sha1 verify">
+    <a class="tool-link" href="/tools/checksum/">
+      <h2 class="tool-name">Checksum Calculator <span class="program"><span class="visually-hidden">– </span>toybox sha256sum</span></h2>
+      <p class="tool-description">Calculate the SHA-256, SHA-1 or MD5 checksum of a file or text, and verify a download against its published hash.</p>
+      <ul class="tags" aria-label="Tags"><li class="tag">file</li><li class="tag">checksum</li><li class="tag">hash</li><li class="tag">sha256</li><li class="tag">md5</li><li class="tag">sha1</li><li class="tag">verify</li></ul>
+    </a>
+  </li>
 </ul>
 <p class="empty" id="no-results" hidden>No tools match your search.</p>
 
@@ -123,6 +151,7 @@
         <ul class="footer-links">
           <li><a href="mailto:icteridsoftware@gmail.com">Contact</a></li>
           <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
           <li><a href="/licenses/">Open-source licenses</a></li>
         </ul>
       </nav>

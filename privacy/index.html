@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy – terminal-utils</title>
   <meta name="description" content="Privacy policy for terminal-utils: what data is collected, how advertising cookies are used, and your privacy rights under GDPR and US state laws.">
   <link rel="icon" href="/favicon.ico" sizes="16x16">
-  <!-- Apply a saved theme before first paint so the page doesn't flash. -->
-  <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <!-- Dark is the default; apply a saved choice before first paint so the page doesn't flash. -->
+  <script>try { var t = localStorage.getItem('theme'); if (t === 'light') document.documentElement.dataset.theme = t; else if (t === 'system') delete document.documentElement.dataset.theme; } catch (e) {}</script>
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/theme.js"></script>
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -702,6 +702,7 @@
         <ul class="footer-links">
           <li><a href="mailto:icteridsoftware@gmail.com">Contact</a></li>
           <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
           <li><a href="/licenses/">Open-source licenses</a></li>
         </ul>
       </nav>

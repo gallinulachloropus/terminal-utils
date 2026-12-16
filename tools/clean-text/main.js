@@ -1,4 +1,5 @@
-import { SedToolPage } from '../sed/sed-tool-page.js';
+import { ToolPage } from '../../toybox/tool-page.js';
+import { sedToolCommand } from '../sed/sed-command.js';
 import { cleanTextCommand } from './clean-text-script.js';
 const $ = (selector) => document.querySelector(selector);
 const radios = (name) => Array.from(document.querySelectorAll(`input[name="${name}"]`));
@@ -30,13 +31,13 @@ function updateForm() {
                 : '';
     optionsNote.hidden = !optionsNote.textContent;
 }
-const page = new SedToolPage(() => cleanTextCommand({
+const page = new ToolPage(() => sedToolCommand(cleanTextCommand({
     trim: trim.checked,
     collapseSpaces: collapse.checked,
     emptyLines: checkedValue(emptyLines),
     lineBreaks: checkedValue(lineBreaks),
     joinWithSpace: checkedValue(joinWith) === 'space',
-}), SAMPLE_INPUT);
+})), { program: 'sed', sampleInput: SAMPLE_INPUT, downloadSuffix: '-edited' });
 page.watch(trim, collapse, ...lineBreaks, ...joinWith, ...emptyLines);
 for (const input of lineBreaks)
     input.addEventListener('change', updateForm);

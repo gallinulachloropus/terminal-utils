@@ -1,4 +1,5 @@
-import { HANDOFF_KEY, SedToolPage } from './sed-tool-page.js';
+import { HANDOFF_KEY, ToolPage } from '../../toybox/tool-page.js';
+import { sedArgs } from './sed-command.js';
 const $ = (selector) => document.querySelector(selector);
 const scriptInput = $('#script');
 const flagN = $('#flag-n');
@@ -22,7 +23,7 @@ if (params.has('script')) {
         // Storage blocked; keep the sample text.
     }
 }
-const page = new SedToolPage(() => ({ stages: [{ script: scriptInput.value, flags: selectedFlags() }] }), sampleInput);
+const page = new ToolPage(() => ({ stages: [{ command: 'sed', args: sedArgs({ script: scriptInput.value, flags: selectedFlags() }) }] }), { program: 'sed', sampleInput, downloadSuffix: '-edited', timeoutHint: 'Does the script loop forever?' });
 page.watch(scriptInput, flagN, flagE);
 for (const button of Array.from(document.querySelectorAll('[data-example]'))) {
     button.addEventListener('click', () => {

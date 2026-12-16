@@ -1,4 +1,5 @@
-import { SedToolPage } from '../sed/sed-tool-page.js';
+import { ToolPage } from '../../toybox/tool-page.js';
+import { sedToolCommand } from '../sed/sed-command.js';
 import { findReplaceCommand } from './find-replace-script.js';
 const $ = (selector) => document.querySelector(selector);
 const modeInputs = Array.from(document.querySelectorAll('input[name="mode"]'));
@@ -23,7 +24,7 @@ function updateForm() {
     wholeWords.disabled = mode === 'regex';
     lineFilterField.hidden = lineFilter.value === 'all';
 }
-const page = new SedToolPage(() => findReplaceCommand({
+const page = new ToolPage(() => sedToolCommand(findReplaceCommand({
     mode: selectedMode(),
     find: findInput.value,
     replace: replaceInput.value,
@@ -31,7 +32,7 @@ const page = new SedToolPage(() => findReplaceCommand({
     wholeWords: wholeWords.checked,
     lineFilter: lineFilter.value,
     lineFilterText: lineFilterText.value,
-}), SAMPLE_INPUT);
+})), { program: 'sed', sampleInput: SAMPLE_INPUT, downloadSuffix: '-edited' });
 page.watch(findInput, replaceInput, matchCase, wholeWords, lineFilter, lineFilterText, ...modeInputs);
 for (const element of [lineFilter, ...modeInputs])
     element.addEventListener('change', updateForm);

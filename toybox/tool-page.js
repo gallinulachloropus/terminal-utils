@@ -1,37 +1,39 @@
-import { shellQuote } from './sed-escape.js';
-import { SedRunner } from './sed-runner.js';
+import { shellQuote } from './shell-quote.js';
+import { ToyboxRunner } from './toybox-runner.js';
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const RUN_DELAY_MS = 150;
-/** sessionStorage key used to carry input text into the sed editor. */
-export const HANDOFF_KEY = 'sed-editor-input';
+/** sessionStorage key used to carry input text into an editor page. */
+export const HANDOFF_KEY = 'tool-handoff-input';
 const $ = (selector) => document.querySelector(selector);
 /**
- * The shared part of every sed-based page: input (typed or opened from a
+ * The shared part of every toybox-based page: input (typed or opened from a
  * file), live output, the equivalent command line, copy and download. Each
- * tool supplies a function that turns its form into a SedCommand, and calls
+ * tool supplies a function that turns its form into a ToolCommand, and calls
  * watch() on its form controls.
  */
-export class SedToolPage {
+export class ToolPage {
     build;
-    runner = new SedRunner();
+    options;
+    runner = new ToyboxRunner();
     input = $('#input');
     fileInput = $('#file-input');
     command = $('#command');
     copyButton = $('#copy-command');
-    output = $('#output');
-    exitStatus = $('#exit-status');
+    output = document.querySelector('#output');
+    exitStatus = document.querySelector('#exit-status');
     notice = $('#notice');
     stderr = $('#stderr');
-    downloadButton = $('#download');
-    openInSed = document.querySelector('#open-in-sed');
+    downloadButton = document.querySelector('#download');
+    editorLink = document.querySelector('#open-in-sed');
     inputName = 'input.txt';
     lastOutput = null;
     runTimer = 0;
-    constructor(build, sampleInput = '') {
+    constructor(build, options) {
         this.build = build;
+        this.options = options;
         // Keep text the browser restored on back/forward navigation.
         if (!this.input.value)
-            this.input.value = sampleInput;
+            this.input.value = options.sampleInput ?? '';
         this.watch(this.input);
         this.fileInput.addEventListener('change', () => {
             const file = this.fileInput.files?.[0];
@@ -40,8 +42,8 @@ export class SedToolPage {
                 void this.openFile(file);
         });
         this.copyButton.addEventListener('click', () => void this.copyCommand());
-        this.downloadButton.addEventListener('click', () => this.download());
-        this.openInSed?.addEventListener('click', () => {
+        this.downloadButton?.addEventListener('click', () => this.download());
+        this.editorLink?.addEventListener('click', () => {
             try {
                 sessionStorage.setItem(HANDOFF_KEY, this.input.value);
             }
@@ -80,25 +82,21 @@ export class SedToolPage {
             this.showResult(result);
     }
     showCommand(command) {
+        if (this.editorLink) {
+            const url = 'editorUrl' in command ? command.editorUrl : undefined;
+            this.editorLink.hidden = !url;
+            if (url)
+                this.editorLink.href = url;
+        }
         if (!('stages' in command)) {
-            this.command.textContent = 'sed …';
-            this.openInSed?.toggleAttribute('hidden', true);
+            this.command.textContent = `${this.options.program} …`;
             return;
         }
         const file = shellQuote(this.inputName);
-        const stages = command.stages.length ? command.stages : [{ script: '', flags: [] }];
+        const stages = command.stages.length ? command.stages : [{ command: 'cat', args: [] }];
         this.command.textContent = stages
-            .map((stage, i) => ['sed', ...stage.flags, shellQuote(stage.script), ...(i === 0 ? [file] : [])].join(' '))
+            .map((stage, i) => [stage.command, ...stage.args.map(shellQuote), ...(i === 0 ? [file] : [])].join(' '))
             .join(' | ');
-        // The editor takes a single script, so only offer it for one stage.
-        if (this.openInSed) {
-            const single = command.stages.length === 1 ? command.stages[0] : null;
-            this.openInSed.hidden = !single;
-            if (single) {
-                const params = new URLSearchParams({ script: single.script, flags: single.flags.join(' ') });
-                this.openInSed.href = `/tools/sed/?${params}`;
-            }
-        }
     }
     showResult(result) {
         switch (result.status) {
@@ -109,9 +107,12 @@ export class SedToolPage {
                     exitCode: result.exitCode,
                 });
                 break;
-            case 'timeout':
-                this.show({ output: '', error: 'sed was stopped after 5 seconds. Does the script loop forever?' });
+            case 'timeout': {
+                const seconds = (this.runner.timeoutMs ?? 0) / 1000;
+                const hint = this.options.timeoutHint ? ` ${this.options.timeoutHint}` : '';
+                this.show({ output: '', error: `${this.options.program} was stopped after ${seconds} seconds.${hint}` });
                 break;
+            }
             case 'error':
                 this.show({ output: '', error: result.message });
                 break;
@@ -119,14 +120,20 @@ export class SedToolPage {
     }
     show(state) {
         this.lastOutput = state.output === '' ? null : state.output;
-        this.output.textContent = state.output === '' ? '' : new TextDecoder().decode(state.output);
+        const text = state.output === '' ? '' : new TextDecoder().decode(state.output);
+        if (this.output)
+            this.output.textContent = text;
+        this.options.renderOutput?.(state.output === '' ? null : text);
         this.notice.textContent = state.notice ?? '';
         this.notice.hidden = !state.notice;
         this.stderr.textContent = state.error ?? '';
         this.stderr.hidden = !state.error;
-        this.exitStatus.textContent = state.exitCode === undefined ? '' : `exit ${state.exitCode}`;
-        this.exitStatus.classList.toggle('error', !!state.exitCode);
-        this.downloadButton.disabled = !this.lastOutput;
+        if (this.exitStatus) {
+            this.exitStatus.textContent = state.exitCode === undefined ? '' : `exit ${state.exitCode}`;
+            this.exitStatus.classList.toggle('error', !!state.exitCode);
+        }
+        if (this.downloadButton)
+            this.downloadButton.disabled = !this.lastOutput;
     }
     async openFile(file) {
         if (file.size > MAX_FILE_BYTES) {
@@ -152,10 +159,10 @@ export class SedToolPage {
         const url = URL.createObjectURL(new Blob([this.lastOutput], { type: 'text/plain' }));
         const link = document.createElement('a');
         link.href = url;
-        link.download = `${match[1] || 'output'}-edited${match[2] ?? '.txt'}`;
+        link.download = `${match[1] || 'output'}${this.options.downloadSuffix}${match[2] ?? '.txt'}`;
         link.click();
         // Revoking immediately can cancel the download in some browsers.
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 }
-//# sourceMappingURL=sed-tool-page.js.map
+//# sourceMappingURL=tool-page.js.map

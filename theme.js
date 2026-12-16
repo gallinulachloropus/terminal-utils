@@ -1,6 +1,6 @@
 "use strict";
-// Footer theme picker: System, Light or Dark. The choice is saved in
-// localStorage and applied before first paint by a small inline script in
+// Footer theme picker: Dark (the default), Light or System. A choice other
+// than Dark is saved in localStorage and applied before first paint by a small inline script in
 // the page head; this script wires up the picker and keeps theme-color in step.
 const STORAGE_KEY = 'theme';
 const root = document.documentElement;
@@ -10,10 +10,10 @@ const defaultColors = themeColors.map((meta) => meta.content);
 function savedTheme() {
     try {
         const value = localStorage.getItem(STORAGE_KEY);
-        return value === 'light' || value === 'dark' ? value : 'system';
+        return value === 'light' || value === 'system' ? value : 'dark';
     }
     catch {
-        return 'system';
+        return 'dark';
     }
 }
 function applyTheme(theme) {
@@ -29,7 +29,7 @@ function applyTheme(theme) {
 }
 function saveTheme(theme) {
     try {
-        if (theme === 'system')
+        if (theme === 'dark')
             localStorage.removeItem(STORAGE_KEY);
         else
             localStorage.setItem(STORAGE_KEY, theme);

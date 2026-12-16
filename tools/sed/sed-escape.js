@@ -35,10 +35,4 @@ const DELIMITERS = ['/', '|', '#', ',', ':', '@', '%', '~', '='];
 export function pickDelimiter(...parts) {
     return DELIMITERS.find((d) => parts.every((part) => !part.includes(d))) ?? '\x01';
 }
-/** Quotes a value for a POSIX shell, leaving simple words unquoted. */
-export function shellQuote(value) {
-    if (/^[\w./-]+$/.test(value))
-        return value;
-    return `'${value.replace(/'/g, `'\\''`)}'`;
-}
 //# sourceMappingURL=sed-escape.js.map

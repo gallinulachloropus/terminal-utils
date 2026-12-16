@@ -11,7 +11,8 @@
   --accent: #0000ee;
   --accent-text: #ffffff;
   --tag-bg: #e6e6e6;
-  --error: #c62828;
+  --error: #a51d1d;
+  --success: #116329;
   --radius: 8px;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: light dark;
@@ -33,6 +34,7 @@
     --accent-text: #0b0b0d;
     --tag-bg: #2a2a30;
     --error: #ff6b6b;
+    --success: #4ade80;
   }
 }
 
@@ -48,6 +50,7 @@
   --accent-text: #0b0b0d;
   --tag-bg: #2a2a30;
   --error: #ff6b6b;
+  --success: #4ade80;
 }
 
 /* Base */
@@ -238,6 +241,7 @@ main.container {
 
 input[type="search"],
 input[type="text"],
+input[type="number"],
 select {
   font: inherit;
   padding: 6px 8px;
@@ -369,7 +373,7 @@ input[type="range"] { accent-color: var(--accent); }
 /* Tool pages: text tools (script, input and output boxes) */
 
 /* minmax(0, 1fr) lets long lines scroll inside their boxes instead of widening the page. */
-.sed-tool { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.text-tool { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 
 .hint { margin: 0; color: var(--muted); font-size: 0.875rem; }
 
@@ -451,6 +455,8 @@ input[type="radio"] { width: 16px; height: 16px; margin: 0; accent-color: var(--
   gap: 16px;
 }
 .field-pair .field { min-width: 0; }
+/* Groups fields that show and hide together without adding a grid level. */
+.contents { display: contents; }
 
 .notice { margin: 0; color: var(--muted); font-size: 0.875rem; }
 
@@ -510,3 +516,38 @@ input[type="radio"] { width: 16px; height: 16px; margin: 0; accent-color: var(--
   vertical-align: top;
 }
 .prose th { color: var(--muted); font-weight: 600; }
+
+/* Word Counter: counts shown as a grid of figures */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.stat {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.stat dt { color: var(--muted); font-size: 0.8rem; }
+.stat dd {
+  margin: 2px 0 0;
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Checksum Calculator */
+
+.file-info { margin: 8px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+pre.hash { min-height: 0; }
+.hash code { font-size: inherit; overflow-wrap: anywhere; }
+.hash-status-row { display: flex; align-items: center; gap: 12px; }
+.hash-status-row:has(.notice[hidden]):has(.button[hidden]) { display: none; }
+.notice.error { color: var(--error); }
+.match { margin: 0; font-weight: 600; }
+.match-ok { color: var(--success); }
+.match-bad { color: var(--error); }

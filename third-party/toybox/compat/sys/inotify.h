@@ -1,5 +1,5 @@
 /* Emscripten has no inotify (file-change notifications, used by tail -f).
- * Toybox's shared library references it, but sed never calls it, so these
+ * Toybox's shared library references it, but our commands never call it, so these
  * stubs only need to compile. They fail with ENOSYS if ever called. */
 #pragma once
 #include <errno.h>

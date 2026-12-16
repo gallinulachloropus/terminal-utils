@@ -1,9 +1,9 @@
-// sed worker: runs one script at a time off the main thread, so a slow or
-// endless script can't freeze the page (the page terminates this worker).
-import { SedProgram } from './sed-program.js';
+// toybox worker: runs one pipeline at a time off the main thread, so a slow
+// or endless command can't freeze the page (the page terminates this worker).
+import { ToyboxProgram } from './toybox-program.js';
 // The DOM lib is used for compilation, so describe the worker scope by hand.
 const scope = self;
-const program = SedProgram.load();
+const program = ToyboxProgram.load();
 scope.onmessage = async (event) => {
     const { id, stages, input } = event.data;
     try {
