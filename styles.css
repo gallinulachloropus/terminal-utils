@@ -148,6 +148,16 @@ main.container {
   50% { opacity: 0; }
 }
 
+/* Ad slots. Hidden entirely when AdSense has no ad to show. */
+.ad { padding-bottom: 24px; }
+.ad:has(ins[data-ad-status="unfilled"]) { display: none; }
+.ad-label {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   color: var(--muted);
