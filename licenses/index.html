@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open-Source Licenses – terminal-utils</title>
-  <meta name="description" content="Licenses and full source code for the open-source software compiled to WebAssembly on terminal-utils: libheif, libde265 (LGPL-3.0) and toybox (0BSD).">
+  <meta name="description" content="Licenses and source code for the open-source software compiled to WebAssembly on terminal-utils, including libheif, libde265, toybox and ImageMagick.">
   <link rel="icon" href="/favicon.ico" sizes="16x16">
   <!-- Dark is the default; apply a saved choice before first paint so the page doesn't flash. -->
   <script>try { var t = localStorage.getItem('theme'); if (t === 'light') document.documentElement.dataset.theme = t; else if (t === 'system') delete document.documentElement.dataset.theme; } catch (e) {}</script>
@@ -15,12 +15,18 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="terminal-utils">
   <meta property="og:title" content="Open-Source Licenses">
-  <meta property="og:description" content="Licenses and full source code for the open-source software compiled to WebAssembly on terminal-utils: libheif, libde265 (LGPL-3.0) and toybox (0BSD).">
+  <meta property="og:description" content="Licenses and source code for the open-source software compiled to WebAssembly on terminal-utils, including libheif, libde265, toybox and ImageMagick.">
   <meta property="og:url" content="https://terminal-utils.online/licenses/">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://terminal-utils.online/licenses/">
   <meta name="robots" content="max-image-preview:large">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8842213631414111" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P9WPJWFK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -122,6 +128,67 @@
       <a href="/third-party/toybox/compat/sys/inotify.h">sys/inotify.h</a> ·
       <a href="/third-party/toybox/compat/sys/swap.h">sys/swap.h</a> ·
       <a href="/third-party/toybox/compat/sys/personality.h">sys/personality.h</a>.
+    </p>
+  </section>
+
+  <section aria-labelledby="imagemagick">
+    <h2 id="imagemagick">Image tools</h2>
+    <p>
+      The image tools run ImageMagick's <code>magick</code> command, with the libraries below for
+      JPEG, PNG and WebP, compiled unmodified to a single WebAssembly module
+      (<code>/imagemagick/magick.wasm</code>). terminal-utils isn't affiliated with or endorsed by
+      ImageMagick Studio LLC or any of the projects below.
+    </p>
+
+    <h3>ImageMagick</h3>
+    <p>
+      Copyright © 1999 ImageMagick Studio LLC, a non-profit organization dedicated to making
+      software imaging solutions freely available. Licensed under the ImageMagick License.
+      <a href="https://imagemagick.org/">Project page<span class="visually-hidden"> for ImageMagick</span></a> ·
+      <a href="/third-party/imagemagick/ImageMagick-LICENSE.txt">License<span class="visually-hidden"> for ImageMagick</span></a> ·
+      <a href="/third-party/imagemagick/ImageMagick-NOTICE.txt">Notice<span class="visually-hidden"> file for ImageMagick</span></a> ·
+      <a href="/third-party/imagemagick/ImageMagick-7.1.2-38.tar.gz">Source<span class="visually-hidden"> code for ImageMagick</span> (7.1.2-38, tar.gz)</a>
+    </p>
+
+    <h3>libjpeg-turbo</h3>
+    <p>
+      Copyright © 2009-2026 D. R. Commander and contributors. This software is based in part on the
+      work of the Independent JPEG Group.
+      <a href="https://libjpeg-turbo.org/">Project page<span class="visually-hidden"> for libjpeg-turbo</span></a> ·
+      <a href="/third-party/imagemagick/libjpeg-turbo-LICENSE.txt">License<span class="visually-hidden"> for libjpeg-turbo</span></a> ·
+      <a href="/third-party/imagemagick/libjpeg-turbo-README.ijg.txt">IJG license<span class="visually-hidden"> for libjpeg-turbo</span></a> ·
+      <a href="/third-party/imagemagick/libjpeg-turbo-3.2.2.tar.gz">Source<span class="visually-hidden"> code for libjpeg-turbo</span> (3.2.2, tar.gz)</a>
+    </p>
+
+    <h3>libpng</h3>
+    <p>
+      Copyright © 1995-2026 The PNG Reference Library Authors.
+      <a href="https://www.libpng.org/pub/png/libpng.html">Project page<span class="visually-hidden"> for libpng</span></a> ·
+      <a href="/third-party/imagemagick/libpng-LICENSE.txt">License<span class="visually-hidden"> for libpng</span></a> ·
+      <a href="/third-party/imagemagick/libpng-1.6.59.tar.gz">Source<span class="visually-hidden"> code for libpng</span> (1.6.59, tar.gz)</a>
+    </p>
+
+    <h3>libwebp</h3>
+    <p>
+      Copyright © 2010 Google Inc.
+      <a href="https://chromium.googlesource.com/webm/libwebp">Project page<span class="visually-hidden"> for libwebp</span></a> ·
+      <a href="/third-party/imagemagick/libwebp-COPYING.txt">License<span class="visually-hidden"> for libwebp</span></a> ·
+      <a href="/third-party/imagemagick/libwebp-PATENTS.txt">Patent grant<span class="visually-hidden"> for libwebp</span></a> ·
+      <a href="/third-party/imagemagick/libwebp-1.6.0.tar.gz">Source<span class="visually-hidden"> code for libwebp</span> (1.6.0, tar.gz)</a>
+    </p>
+
+    <h3>zlib</h3>
+    <p>
+      Copyright © 1995-2026 Jean-loup Gailly and Mark Adler.
+      <a href="https://zlib.net/">Project page<span class="visually-hidden"> for zlib</span></a> ·
+      <a href="/third-party/imagemagick/zlib-LICENSE.txt">License<span class="visually-hidden"> for zlib</span></a> ·
+      <a href="/third-party/imagemagick/zlib-1.4.tar.gz">Source<span class="visually-hidden"> code for zlib</span> (1.4, tar.gz)</a>
+    </p>
+
+    <h3>Build files</h3>
+    <p>
+      The build script used to produce the WebAssembly module:
+      <a href="/third-party/imagemagick/build.sh">build.sh</a>.
     </p>
   </section>
 </div>
