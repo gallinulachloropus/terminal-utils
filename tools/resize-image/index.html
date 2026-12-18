@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resize Images Online: JPG, PNG, WebP &amp; Animated GIF</title>
+  <meta name="description" content="Resize images by width, height or percentage, or crop them to an exact size. Animated GIFs and WebPs stay animated. Free, and nothing is uploaded.">
+  <link rel="icon" href="/favicon.ico" sizes="16x16">
+  <link rel="icon" href="/favicon-32.ico" sizes="32x32">
+  <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <!-- Dark is the default; apply a saved choice before first paint so the page doesn't flash. -->
+  <script>try { var t = localStorage.getItem('theme'); if (t === 'light') document.documentElement.dataset.theme = t; else if (t === 'system') delete document.documentElement.dataset.theme; } catch (e) {}</script>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/theme.js"></script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e1e22" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="terminal-utils">
+  <meta property="og:title" content="Resize Images Online: JPG, PNG, WebP &amp; Animated GIF">
+  <meta property="og:description" content="Resize images by width, height or percentage, or crop them to an exact size. Animated GIFs and WebPs stay animated. Free, and nothing is uploaded.">
+  <meta property="og:url" content="https://terminal-utils.online/tools/resize-image/">
+  <meta property="og:image" content="https://terminal-utils.online/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="terminal-utils: command-line tools, compiled for your browser. Free and private: your files never leave your device.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://terminal-utils.online/tools/resize-image/">
+  <meta name="robots" content="max-image-preview:large">
+  <script type="module" src="/tools/image-converter/main.js"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P9WPJWFK"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8842213631414111" crossorigin="anonymous"></script>
+  <script type="module" src="/consent.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://terminal-utils.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Image Resizer",
+            "item": "https://terminal-utils.online/tools/resize-image/"
+          }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Image Resizer",
+        "url": "https://terminal-utils.online/tools/resize-image/",
+        "description": "Resize images by width, height or percentage, or crop them to an exact size. Animated GIFs and WebPs stay animated. Free, and nothing is uploaded.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and WebAssembly",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="/"><span class="prompt" aria-hidden="true">$ </span>terminal-utils<span class="cursor" aria-hidden="true"></span></a>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/tools/resize-image/" aria-current="page">Image Resizer</a></li>
+  </ol>
+</nav>
+<h1 class="tool-heading">Image Resizer <span class="program"><span class="visually-hidden">– </span>ImageMagick</span></h1>
+<p class="lead">Resize JPEG, PNG, WebP and GIF images by width, height or percentage, or crop them to an exact size. Animated GIFs stay animated. Your images are processed in your browser and never uploaded.</p>
+
+<section class="options" aria-label="Size">
+  <div class="field">
+    <label for="resize-by">Resize by</label>
+    <select id="resize-by">
+      <option value="dimensions">Dimensions</option>
+      <option value="percent">Percentage</option>
+    </select>
+  </div>
+  <div class="dimensions" id="resize-dimensions">
+    <div class="field size-field">
+      <label for="resize-width">Width (pixels)</label>
+      <input id="resize-width" type="number" min="1" max="16000" value="1280" inputmode="numeric">
+    </div>
+    <div class="field lock-field">
+      <span class="field-label" id="lock-label">Lock ratio</span>
+      <button class="lock-button" id="lock-ratio" type="button" aria-pressed="true" aria-labelledby="lock-label" title="Aspect ratio locked: click to set width and height separately">
+        <svg class="lock-closed" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <svg class="lock-open" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <div class="field size-field">
+      <label for="resize-height">Height (pixels)</label>
+      <input id="resize-height" type="number" min="1" max="16000" inputmode="numeric" placeholder="Auto">
+    </div>
+  </div>
+  <div class="field size-field" id="resize-percent-field" hidden>
+    <label for="resize-percent">Percentage</label>
+    <input id="resize-percent" type="number" min="1" max="1000" value="50" inputmode="numeric">
+  </div>
+  <fieldset class="choice-group stacked" id="resize-fit" hidden>
+    <legend>When an image's shape is different</legend>
+    <label><input type="radio" name="fit" value="fill" checked> Crop the edges to fill this size</label>
+    <label><input type="radio" name="fit" value="stretch"> Stretch to this size</label>
+    <label><input type="radio" name="fit" value="fit"> Fit within this size, keeping proportions</label>
+  </fieldset>
+  <label class="no-enlarge" id="no-enlarge-row"><input type="checkbox" id="no-enlarge" checked> Don't enlarge smaller images</label>
+</section>
+
+<div class="presets" role="group" aria-labelledby="presets-label">
+  <span class="field-label" id="presets-label">Presets</span>
+  <button class="button secondary" type="button" data-preset data-width="1920">1920 wide</button>
+  <button class="button secondary" type="button" data-preset data-width="1280">1280 wide</button>
+  <button class="button secondary" type="button" data-preset data-width="800">800 wide</button>
+  <button class="button secondary" type="button" data-preset data-width="1080" data-height="1080" data-fit="fill">1080×1080 square</button>
+  <button class="button secondary" type="button" data-preset data-width="256" data-height="256" data-fit="fill">256×256 avatar</button>
+  <button class="button secondary" type="button" data-preset data-percent="50">Half size</button>
+</div>
+
+<section class="options" aria-label="Output options">
+  <div class="field">
+    <label for="format">Save as</label>
+    <select id="format" data-sample="photo.jpg">
+      <option value="keep">Same format</option>
+      <option value="jpeg">JPEG</option>
+      <option value="png">PNG</option>
+      <option value="webp">WebP</option>
+      <option value="gif">GIF</option>
+    </select>
+  </div>
+  <div class="field" id="quality-row">
+    <label for="quality">Quality (JPEG, WebP) <output id="quality-value" for="quality">80</output></label>
+    <input id="quality" type="range" min="1" max="100" step="1" value="80">
+  </div>
+  <fieldset class="choice-group stacked">
+    <legend>Options</legend>
+    <label><input type="checkbox" id="remove-metadata" checked> Remove metadata (camera details, location)</label>
+    <label id="reduce-colors-row"><input type="checkbox" id="reduce-colors"> Reduce PNGs to 256 colours (much smaller, lossy)</label>
+  </fieldset>
+</section>
+
+<label class="drop-zone" id="drop-zone">
+  <input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.bmp,.ico,.tga,.psd,image/jpeg,image/png,image/webp,image/gif,image/bmp" multiple>
+  <strong>Drop images here</strong>
+  <span>or click to choose files. JPEG, PNG, WebP, GIF, BMP, ICO, TGA and PSD.</span>
+</label>
+
+<ul class="results" id="results"></ul>
+<p class="visually-hidden" id="results-status" aria-live="polite"></p>
+<div class="button-row">
+  <button class="button" id="download-all" type="button" hidden>Download all (.zip)</button>
+  <button class="button secondary" id="clear" type="button" hidden>Clear list</button>
+</div>
+
+<section class="under-the-hood" aria-labelledby="under-the-hood">
+  <h2 id="under-the-hood">Under the hood</h2>
+  <p class="hint">This tool runs ImageMagick's <code>magick</code> command in your browser. Here's the equivalent command:</p>
+  <div class="command-line">
+  <code><span class="prompt" aria-hidden="true">$ </span><span id="command"></span></code>
+  <button class="button secondary" id="copy-command" type="button">Copy</button>
+</div>
+  <p class="hint">
+    <code>[0]</code> after the file name means "first frame only", so an animated image or a multi-size
+    icon gives a single picture. Animations are kept when converting between GIF and WebP.
+  </p>
+</section>
+
+<div class="prose about">
+  <section aria-labelledby="how">
+    <h2 id="how">How to resize an image</h2>
+    <ul>
+      <li>
+        <strong>Lock ratio</strong> (the padlock between width and height, on by default): type
+        either side and the other follows, so the image keeps its proportions. The usual choice for
+        photos on websites and in emails. With several images, the side you typed applies to each, and
+        each keeps its own proportions; the other box shows the result for the first image.
+      </li>
+      <li><strong>Unlocked</strong>: both sides are used. If an image's shape is different, choose what happens:
+        <ul>
+          <li><strong>Crop the edges</strong> covers the whole size and trims what sticks out, evenly from both sides. Good for square profile pictures and thumbnails.</li>
+          <li><strong>Stretch</strong> forces the exact size, squashing the image.</li>
+          <li><strong>Fit within</strong> makes the image as large as possible inside the size without changing its shape, so one side may come out smaller. Useful for a limit like "no bigger than 1920×1080".</li>
+        </ul>
+      </li>
+      <li><strong>Percentage</strong>: 50% halves the width and height, which leaves a quarter of the pixels. Over 100% enlarges.</li>
+    </ul>
+    <p>
+      "Don't enlarge smaller images" leaves an image alone if it's already smaller than the size you
+      chose, since enlarging can't add detail and only makes the file bigger and blurrier.
+    </p>
+  </section>
+
+  <section aria-labelledby="animated">
+    <h2 id="animated">Resizing animated GIFs</h2>
+    <p>
+      Many online resizers keep only the first frame of an animated GIF. Here every frame is resized,
+      so the animation, its timing and looping are kept. GIFs often store each frame as just the part
+      that changed, so the frames are first rebuilt as full pictures, resized together, and then
+      stored as changes again to keep the file small. Animated WebPs stay animated too.
+    </p>
+    <p>
+      To make an animated GIF much smaller, choose WebP under "Save as": it keeps the animation in a
+      fraction of the size, and every current browser shows it.
+    </p>
+  </section>
+
+  <section aria-labelledby="notes">
+    <h2 id="notes">Good to know</h2>
+    <ul>
+      <li>Change an option and every image is resized again. Each row shows the size before and after.</li>
+      <li>Photos are rotated to display the right way up first, so width and height mean what you see.</li>
+      <li>ImageMagick picks a high-quality resampling filter for each image (Lanczos for most photos), which keeps edges sharp without jagged lines.</li>
+      <li>To make files smaller without changing their dimensions, use <a href="/tools/compress-images/">Compress Images</a>. iPhone HEIC photos need the <a href="/tools/heic/">HEIC Converter</a> first.</li>
+      <li>Your images never leave your device.</li>
+    </ul>
+  </section>
+</div>
+<section class="related-tools" aria-labelledby="related-tools">
+  <h2 id="related-tools">More tools</h2>
+  <ul class="tool-list">
+  <li class="tool" data-search="image converter imagemagick convert images between jpeg, png, webp and gif. removes camera details and location data too. image photo convert jpeg png webp gif metadata">
+    <h3 class="tool-name"><a class="tool-link" href="/tools/image-converter/">Image Converter <span class="program"><span class="visually-hidden">– </span>ImageMagick</span></a></h3>
+    <p class="tool-description">Convert images between JPEG, PNG, WebP and GIF. Removes camera details and location data too.</p>
+  </li>
+  <li class="tool" data-search="webp converter imagemagick convert webp images to jpeg, png or gif, and jpeg or png images to webp. image webp jpeg png gif convert">
+    <h3 class="tool-name"><a class="tool-link" href="/tools/webp-converter/">WebP Converter <span class="program"><span class="visually-hidden">– </span>ImageMagick</span></a></h3>
+    <p class="tool-description">Convert WebP images to JPEG, PNG or GIF, and JPEG or PNG images to WebP.</p>
+  </li>
+  <li class="tool" data-search="compress images imagemagick make jpeg, png, webp and gif images smaller. adjust the quality and see the new size. image photo compress reduce size optimize jpeg png webp">
+    <h3 class="tool-name"><a class="tool-link" href="/tools/compress-images/">Compress Images <span class="program"><span class="visually-hidden">– </span>ImageMagick</span></a></h3>
+    <p class="tool-description">Make JPEG, PNG, WebP and GIF images smaller. Adjust the quality and see the new size.</p>
+  </li>
+  <li class="tool" data-search="heic converter libheif convert iphone heic photos to jpeg, png or webp. image photo heic heif jpeg png webp convert">
+    <h3 class="tool-name"><a class="tool-link" href="/tools/heic/">HEIC Converter <span class="program"><span class="visually-hidden">– </span>libheif</span></a></h3>
+    <p class="tool-description">Convert iPhone HEIC photos to JPEG, PNG or WebP.</p>
+  </li>
+  </ul>
+  <p><a href="/">See all tools</a></p>
+</section>
+  </main>
+<aside class="ad container" aria-label="Advertisement">
+  <p class="ad-label">Advertisement</p>
+  <!-- t-uo Footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8842213631414111" data-ad-slot="7893845889"
+       data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Open-source command-line tools and libraries, compiled to WebAssembly. Everything runs in your browser - your files never leave your device.</p>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="mailto:icteridsoftware@gmail.com">Contact</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><a href="/licenses/">Open-source licenses</a></li>
+          <li><button class="link-button" id="privacy-settings" type="button" hidden>Privacy and cookie settings</button></li>
+        </ul>
+      </nav>
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 Icterid Software LLC</p>
+        <label class="theme-picker" hidden>Theme
+          <select id="theme-select">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

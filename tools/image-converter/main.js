@@ -1,7 +1,8 @@
 import { describeCrash, describeFailure, describeWarnings } from '../../imagemagick/magick-messages.js';
 import { MagickRunner } from '../../imagemagick/magick-runner.js';
-import { convertCommand, outputFormat, outputName } from './convert-command.js';
+import { convertCommand, outputFormat, outputName, resizeError } from './convert-command.js';
 import { zipFiles } from '../../zip.js';
+import { ResizeControls } from './resize-controls.js';
 import { ResultItem } from './result-item.js';
 const $ = (selector) => document.querySelector(selector);
 /** Above this, warn that converting will be slow and memory hungry. */
@@ -21,17 +22,27 @@ function smallSavingHint(format, options) {
         return 'GIFs are already limited to 256 colours. Converting to WebP usually makes them much smaller.';
     return 'This image may already be well compressed. Try a lower quality.';
 }
+/** Explains why "Don't enlarge smaller images" left an image at its size. */
+function notEnlargedNote(size, options) {
+    const resize = options.resize;
+    if (!size || !resize?.noEnlarge)
+        return null;
+    const fits = resize.by === 'width' ? size.width <= resize.width
+        : resize.by === 'height' ? size.height <= resize.height
+            : resize.by === 'box' && resize.fit === 'fit' && size.width <= resize.width && size.height <= resize.height;
+    return fits ? 'Already within this size, so it was left as it is. Untick "Don\'t enlarge smaller images" to enlarge it.' : null;
+}
 function isHeic(file) {
     return /^image\/hei[cf]/.test(file.type) || /\.hei[cf]$/i.test(file.name);
 }
-/** The image's size in megapixels, read by the browser (null for formats it can't open, such as PSD). */
-function megapixels(file) {
+/** The image's width and height, read by the browser (null for formats it can't open, such as PSD). */
+function dimensions(file) {
     return new Promise((resolve) => {
         const url = URL.createObjectURL(file);
         const image = new Image();
         image.onload = () => {
             URL.revokeObjectURL(url);
-            resolve((image.naturalWidth * image.naturalHeight) / 1e6);
+            resolve({ width: image.naturalWidth, height: image.naturalHeight });
         };
         image.onerror = () => {
             URL.revokeObjectURL(url);
@@ -44,16 +55,18 @@ function megapixels(file) {
  * Converts and compresses images with ImageMagick, one at a time. Changing an
  * option converts every file in the list again.
  *
- * Shared by the Image Converter, WebP Converter and Compress Images pages,
- * which differ only in their markup: #format is a select of output formats,
- * or a hidden input fixing the mode ("keep" or "webp-swap"), and its
- * data-sample attribute names the file shown in the command line until one
- * is added. #webp-to is only on the WebP page.
+ * Shared by the Image Converter, WebP Converter, Compress Images and Image
+ * Resizer pages, which differ only in their markup: #format is a select of
+ * output formats, or a hidden input fixing the mode ("keep" or "webp-swap"),
+ * and its data-sample attribute names the file shown in the command line
+ * until one is added. #webp-to is only on the WebP page, and the resize
+ * controls only on the resizer.
  */
 class ImageConverterPage {
     runner = new MagickRunner();
     format = $('#format');
     webpTo = document.querySelector('#webp-to');
+    resize = ResizeControls.find();
     sampleFile;
     qualityRow = $('#quality-row');
     quality = $('#quality');
@@ -90,6 +103,7 @@ class ImageConverterPage {
         this.quality.addEventListener('change', () => this.optionsChanged());
         this.removeMetadata.addEventListener('change', () => this.optionsChanged());
         this.reduceColors.addEventListener('change', () => this.optionsChanged());
+        this.resize?.listen(() => this.optionsChanged(), () => this.updateCommand());
         this.fileInput.addEventListener('change', () => {
             this.addFiles(this.fileInput.files);
             this.fileInput.value = '';
@@ -117,6 +131,7 @@ class ImageConverterPage {
             quality: Number(this.quality.value),
             removeMetadata: this.removeMetadata.checked,
             reduceColors: this.reduceColors.checked,
+            resize: this.resize?.options,
         };
     }
     addFiles(files) {
@@ -150,6 +165,7 @@ class ImageConverterPage {
         for (const item of this.items)
             item.dispose();
         this.items = [];
+        this.resize?.setReference(null);
         this.clearButton.hidden = true;
         this.updateDownloadAll();
         this.updateCommand();
@@ -199,13 +215,23 @@ class ImageConverterPage {
             item.showError("HEIC photos aren't supported here.", { href: '/tools/heic/', text: 'Use the HEIC Converter.' });
             return;
         }
-        item.megapixels ??= await megapixels(item.file);
+        const options = this.options;
+        const invalid = options.resize && resizeError(options.resize);
+        if (invalid) {
+            item.showError(invalid);
+            return;
+        }
+        item.originalSize ??= await dimensions(item.file);
         // The list may have been cleared, or the options changed, meanwhile.
         if (!this.items.includes(item) || this.queue.includes(item))
             return;
-        const large = item.megapixels !== null && item.megapixels > LARGE_MEGAPIXELS;
-        item.converting(large ? `This is a large image (${Math.round(item.megapixels)} megapixels), so it may take a while and use a lot of memory.` : null);
-        const options = this.options;
+        // The first image's proportions fill in the locked side of the size.
+        if (item === this.items[0])
+            this.resize?.setReference(item.originalSize);
+        const megapixels = item.originalSize ? (item.originalSize.width * item.originalSize.height) / 1e6 : 0;
+        item.converting(megapixels > LARGE_MEGAPIXELS
+            ? `This is a large image (${Math.round(megapixels)} megapixels), so it may take a while and use a lot of memory.`
+            : null);
         const format = outputFormat(item.file, options);
         const { job } = convertCommand(item.file, options);
         const result = await this.runner.run(job);
@@ -220,8 +246,9 @@ class ImageConverterPage {
             item.showError(describeFailure(result.stderr));
         }
         else {
-            const sameFormat = item.file.type === MIME_TYPES[format];
-            item.showResult(result.output, MIME_TYPES[format], outputName(item.file, format), sameFormat ? smallSavingHint(format, options) : null, describeWarnings(result.stderr));
+            // Sizes are only comparable when neither the format nor the dimensions changed.
+            const comparable = item.file.type === MIME_TYPES[format] && !options.resize;
+            item.showResult(result.output, MIME_TYPES[format], outputName(item.file, format, !!options.resize), comparable ? smallSavingHint(format, options) : null, describeWarnings(result.stderr) ?? notEnlargedNote(item.originalSize, options));
         }
     }
     /**
@@ -234,10 +261,13 @@ class ImageConverterPage {
         const possible = format === 'keep' ? ['jpeg', 'png', 'webp', 'gif'] : format === 'webp-swap' ? ['webp', webpTo] : [format];
         this.qualityRow.hidden = !possible.includes('jpeg') && !possible.includes('webp');
         this.reduceColorsRow.hidden = !possible.includes('png');
+        this.resize?.updateVisibility();
     }
     /** Shows the command for the first file in the list, or a sample file. */
     updateCommand() {
-        this.command.textContent = convertCommand(this.items[0]?.file ?? this.sampleFile, this.options).command;
+        const options = this.options;
+        const invalid = options.resize && resizeError(options.resize);
+        this.command.textContent = invalid ? 'magick …' : convertCommand(this.items[0]?.file ?? this.sampleFile, options).command;
     }
     async copyCommand() {
         const button = this.copyCommandButton;

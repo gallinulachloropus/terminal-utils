@@ -29,8 +29,8 @@ export class ResultItem {
     objectUrl = null;
     /** The converted file, for "Download all". */
     output = null;
-    /** The original's size in megapixels, when the browser can read it. */
-    megapixels = null;
+    /** The original's dimensions, when the browser can read them. */
+    originalSize = null;
     constructor(file) {
         this.file = file;
         this.element.className = 'result image-result';
@@ -85,8 +85,11 @@ export class ResultItem {
         const details = `${formatBytes(this.file.size)} → ${formatBytes(blob.size)} (${sizeChange(this.file.size, blob.size)})`;
         this.status.textContent = details;
         // The dimensions come from the browser once the preview has loaded.
+        // "4032×3024 → 1280×960" when the size changed.
         image.addEventListener('load', () => {
-            this.status.textContent = `${image.naturalWidth}×${image.naturalHeight} · ${details}`;
+            const after = `${image.naturalWidth}×${image.naturalHeight}`;
+            const before = this.originalSize && `${this.originalSize.width}×${this.originalSize.height}`;
+            this.status.textContent = `${before && before !== after ? `${before} → ` : ''}${after} · ${details}`;
         });
         this.preview.href = this.objectUrl;
         this.preview.title = `Open ${downloadName} in a new tab`;

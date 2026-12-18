@@ -370,6 +370,34 @@ input[type="range"] { accent-color: var(--accent); }
 .results + .button { margin-top: 16px; }
 .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 
+/* Image Resizer: size fields, the "Don't enlarge" checkbox and presets. */
+.size-field { min-width: 0; width: 140px; }
+.dimensions { display: flex; gap: 8px; }
+.dimensions .size-field { width: 120px; }
+/* "Lock ratio" above the padlock. The columns are equal height, so the labels
+   line up, and the button fills the rest of its column to match the inputs. */
+.lock-field { min-width: 0; align-items: center; }
+.lock-field .field-label { white-space: nowrap; }
+.lock-field .lock-button { flex: 1; height: auto; }
+/* Padlock toggle: closed when the aspect ratio is locked. */
+.lock-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+.lock-button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.lock-button[aria-pressed="true"] .lock-open,
+.lock-button[aria-pressed="false"] .lock-closed { display: none; }
+.no-enlarge { display: flex; align-items: center; gap: 6px; align-self: flex-end; padding-bottom: 6px; }
+.presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 20px; }
+
 /* WebP Converter: which way each file goes. */
 .directions {
   display: grid;
