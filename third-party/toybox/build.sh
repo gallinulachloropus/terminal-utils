@@ -19,7 +19,7 @@ TOYBOX_SHA256=44e2bab43dfe2c171743297631ce558c6d9ed38b87a66fd751cef617574b375e
 # When bumping the toybox version, also update site/pages/licenses/index.html.
 
 # Toybox commands to include. Each adds only a few KB.
-COMMANDS="sed sort cut wc md5sum sha1sum sha224sum sha256sum sha384sum sha512sum"
+COMMANDS="sed sort uniq cut wc md5sum sha1sum sha224sum sha256sum sha384sum sha512sum"
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 HERE="$ROOT/wasm/toybox"

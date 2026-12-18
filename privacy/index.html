@@ -6,6 +6,9 @@
   <title>Privacy Policy – terminal-utils</title>
   <meta name="description" content="Privacy policy for terminal-utils: what data is collected, how advertising cookies are used, and your privacy rights under GDPR and US state laws.">
   <link rel="icon" href="/favicon.ico" sizes="16x16">
+  <link rel="icon" href="/favicon-32.ico" sizes="32x32">
+  <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <!-- Dark is the default; apply a saved choice before first paint so the page doesn't flash. -->
   <script>try { var t = localStorage.getItem('theme'); if (t === 'light') document.documentElement.dataset.theme = t; else if (t === 'system') delete document.documentElement.dataset.theme; } catch (e) {}</script>
   <link rel="stylesheet" href="/styles.css">
@@ -17,16 +20,26 @@
   <meta property="og:title" content="Privacy Policy">
   <meta property="og:description" content="Privacy policy for terminal-utils: what data is collected, how advertising cookies are used, and your privacy rights under GDPR and US state laws.">
   <meta property="og:url" content="https://terminal-utils.online/privacy/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://terminal-utils.online/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="terminal-utils: command-line tools, compiled for your browser. Free and private: your files never leave your device.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://terminal-utils.online/privacy/">
   <meta name="robots" content="max-image-preview:large">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8842213631414111" crossorigin="anonymous"></script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P9WPJWFK"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
     gtag('js', new Date());
   </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P9WPJWFK"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8842213631414111" crossorigin="anonymous"></script>
+  <script type="module" src="/consent.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -69,13 +82,23 @@
   </ol>
 </nav>
 <h1>Privacy Policy</h1>
-<p class="lead">Last updated: <time datetime="2026-12-15">December 15, 2026</time></p>
+<p class="lead">Last updated: <time datetime="2026-12-17">December 17, 2026</time></p>
+
+<section class="prose summary" aria-labelledby="summary">
+  <h2 id="summary">In short</h2>
+  <ul>
+    <li><strong>Your files stay on your device.</strong> The tools run entirely in your browser. Files and text you use with them are never uploaded, and we never see them.</li>
+    <li><strong>Ads and analytics use cookies.</strong> We show ads with Google AdSense and count visits with Google Analytics. Google may collect information such as your IP address, device and the pages you visit.</li>
+    <li><strong>You can choose.</strong> In the EEA, UK and Switzerland, these cookies are used only with your consent, which you can change at any time with "Privacy and cookie settings" at the bottom of the page. Anywhere, you can turn off personalized ads in <a href="https://adssettings.google.com/" rel="external nofollow noopener" target="_blank">Google's ad settings</a>.</li>
+  </ul>
+  <p>The full policy below gives the details and your rights.</p>
+</section>
 
 <div class="prose policy">
 <p>This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.</p>
 <p>We use Your Personal Data to provide and improve the Service. We collect, use, and disclose Your information as described in this Privacy Policy and, where required by applicable law, only where We have a valid legal basis to do so, including Your consent (where consent is required).</p>
-<h2 id="contents">Contents</h2><ul class="toc-list"><li><a href="#interpretation-and-definitions">1. Interpretation and Definitions</a></li><li><a href="#collecting-and-using-your-personal-information">2. Collecting and Using Your Personal Information</a><ul class="toc-list"><li><a href="#types-of-data-collected">2.1 Types of Data Collected</a><ul class="toc-list"><li><a href="#personal-data">2.1.1 Personal Data</a></li><li><a href="#usage-data">2.1.2 Usage Data</a></li><li><a href="#tracking-technologies-and-cookies">2.1.3 Tracking Technologies and Cookies</a></li></ul></li><li><a href="#use-of-your-personal-data">2.2 Use of Your Personal Data</a></li><li><a href="#retention-of-your-personal-data">2.3 Retention of Your Personal Data</a></li><li><a href="#transfer-of-your-personal-data">2.4 Transfer of Your Personal Data</a></li><li><a href="#delete-your-personal-data">2.5 Delete Your Personal Data</a></li><li><a href="#disclosure-of-your-personal-data">2.6 Disclosure of Your Personal Data</a><ul class="toc-list"><li><a href="#business-transactions">2.6.1 Business Transactions</a></li><li><a href="#law-enforcement">2.6.2 Law Enforcement</a></li><li><a href="#other-legal-requirements">2.6.3 Other Legal Requirements</a></li></ul></li><li><a href="#security-of-your-personal-data">2.7 Security of Your Personal Data</a></li></ul></li><li><a href="#detailed-information-on-the-processing-of-your-personal-data">3. Detailed Information on the Processing of Your Personal Data</a><ul class="toc-list"><li><a href="#analytics">3.1 Analytics</a></li><li><a href="#advertising">3.2 Advertising</a></li><li><a href="#youtube-api-services">3.3 YouTube API Services</a><ul class="toc-list"><li><a href="#information-we-access-collect-store-and-use">3.3.1 Information We Access, Collect, Store and Use</a></li><li><a href="#how-we-use-process-and-share-this-information">3.3.2 How We Use, Process and Share This Information</a></li><li><a href="#storage-deletion-and-revoking-access">3.3.3 Storage, Deletion and Revoking Access</a></li></ul></li></ul></li><li><a href="#gdpr-privacy">4. GDPR Privacy</a><ul class="toc-list"><li><a href="#legal-basis-for-processing-personal-data-under-gdpr">4.1 Legal Basis for Processing Personal Data under GDPR</a></li><li><a href="#international-transfer-of-personal-data">4.2 International Transfer of Personal Data</a></li><li><a href="#your-rights-under-the-gdpr">4.3 Your Rights under the GDPR</a></li><li><a href="#exercising-of-your-gdpr-data-protection-rights">4.4 Exercising of Your GDPR Data Protection Rights</a></li><li><a href="#automated-decision-making">4.5 Automated Decision-Making</a></li></ul></li><li><a href="#ccpa-cpra-privacy-notice-california-privacy-rights">5. CCPA/CPRA Privacy Notice (California Privacy Rights)</a><ul class="toc-list"><li><a href="#notice-at-collection">5.1 Notice at Collection</a></li><li><a href="#categories-of-personal-information-collected">5.2 Categories of Personal Information Collected</a></li><li><a href="#sources-of-personal-information">5.3 Sources of Personal Information</a></li><li><a href="#use-of-personal-information">5.4 Use of Personal Information</a></li><li><a href="#disclosure-of-personal-information">5.5 Disclosure of Personal Information</a></li><li><a href="#categories-of-recipients-to-whom-we-disclose-personal-information">5.6 Categories of Recipients to Whom We Disclose Personal Information</a></li><li><a href="#sale-or-sharing-of-personal-information">5.7 Sale or Sharing of Personal Information</a></li><li><a href="#retention-of-personal-information">5.8 Retention of Personal Information</a></li><li><a href="#personal-information-of-minors-under-16-years-of-age">5.9 Personal Information of Minors Under 16 Years of Age</a></li><li><a href="#your-rights-under-the-ccpa-cpra">5.10 Your Rights under the CCPA/CPRA</a></li><li><a href="#exercising-your-ccpa-cpra-data-protection-rights">5.11 Exercising Your CCPA/CPRA Data Protection Rights</a></li><li><a href="#do-not-sell-or-share-my-personal-information">5.12 Do Not Sell or Share My Personal Information</a><ul class="toc-list"><li><a href="#opt-out-preference-signals-global-privacy-control">5.12.1 Opt-Out Preference Signals (Global Privacy Control)</a></li><li><a href="#website">5.12.2 Website</a></li><li><a href="#mobile-devices">5.12.3 Mobile Devices</a></li></ul></li><li><a href="#limit-the-use-or-disclosure-of-my-sensitive-personal-information">5.13 Limit the Use or Disclosure of My Sensitive Personal Information</a></li></ul></li><li><a href="#your-us-state-privacy-rights">6. Your US State Privacy Rights</a><ul class="toc-list"><li><a href="#personal-data-we-process-and-share">6.1 Personal Data We Process and Share</a></li><li><a href="#your-rights-under-the-us-state-privacy-laws">6.2 Your Rights under the US State Privacy Laws</a></li><li><a href="#sale-of-personal-data-and-targeted-advertising">6.3 Sale of Personal Data and Targeted Advertising</a></li><li><a href="#exercising-your-rights">6.4 Exercising Your Rights</a></li><li><a href="#appeals">6.5 Appeals</a></li></ul></li><li><a href="#do-not-track-policy-as-required-by-california-online-privacy-protection-act-caloppa">7. "Do Not Track" Policy as Required by California Online Privacy Protection Act (CalOPPA)</a></li><li><a href="#your-california-privacy-rights-california-s-shine-the-light-law">8. Your California Privacy Rights (California's Shine the Light law)</a></li><li><a href="#california-privacy-rights-for-minor-users-california-business-and-professions-code-section-22581">9. California Privacy Rights for Minor Users (California Business and Professions Code Section 22581)</a></li><li><a href="#children-s-and-minors-privacy">10. Children's and Minors' Privacy</a></li><li><a href="#links-to-other-websites">11. Links to Other Websites</a></li><li><a href="#changes-to-this-privacy-policy">12. Changes to this Privacy Policy</a></li><li><a href="#contact-us">13. Contact Us</a></li></ul>
-<h2 id="interpretation-and-definitions">1. Interpretation and Definitions<a class="heading-anchor" href="#interpretation-and-definitions" aria-label="Link to this section">#</a></h2>
+<h2 id="contents">Contents</h2><ul class="toc-list"><li><a href="#interpretation-and-definitions">1. Interpretation and Definitions</a></li><li><a href="#collecting-and-using-your-personal-information">2. Collecting and Using Your Personal Information</a><ul class="toc-list"><li><a href="#types-of-data-collected">2.1 Types of Data Collected</a><ul class="toc-list"><li><a href="#personal-data">2.1.1 Personal Data</a></li><li><a href="#usage-data">2.1.2 Usage Data</a></li><li><a href="#tracking-technologies-and-cookies">2.1.3 Tracking Technologies and Cookies</a></li></ul></li><li><a href="#use-of-your-personal-data">2.2 Use of Your Personal Data</a></li><li><a href="#retention-of-your-personal-data">2.3 Retention of Your Personal Data</a></li><li><a href="#transfer-of-your-personal-data">2.4 Transfer of Your Personal Data</a></li><li><a href="#delete-your-personal-data">2.5 Delete Your Personal Data</a></li><li><a href="#disclosure-of-your-personal-data">2.6 Disclosure of Your Personal Data</a><ul class="toc-list"><li><a href="#business-transactions">2.6.1 Business Transactions</a></li><li><a href="#law-enforcement">2.6.2 Law Enforcement</a></li><li><a href="#other-legal-requirements">2.6.3 Other Legal Requirements</a></li></ul></li><li><a href="#security-of-your-personal-data">2.7 Security of Your Personal Data</a></li></ul></li><li><a href="#detailed-information-on-the-processing-of-your-personal-data">3. Detailed Information on the Processing of Your Personal Data</a><ul class="toc-list"><li><a href="#analytics">3.1 Analytics</a></li><li><a href="#advertising">3.2 Advertising</a></li></ul></li><li><a href="#gdpr-privacy">4. GDPR Privacy</a><ul class="toc-list"><li><a href="#legal-basis-for-processing-personal-data-under-gdpr">4.1 Legal Basis for Processing Personal Data under GDPR</a></li><li><a href="#international-transfer-of-personal-data">4.2 International Transfer of Personal Data</a></li><li><a href="#your-rights-under-the-gdpr">4.3 Your Rights under the GDPR</a></li><li><a href="#exercising-of-your-gdpr-data-protection-rights">4.4 Exercising of Your GDPR Data Protection Rights</a></li><li><a href="#automated-decision-making">4.5 Automated Decision-Making</a></li></ul></li><li><a href="#ccpa-cpra-privacy-notice-california-privacy-rights">5. CCPA/CPRA Privacy Notice (California Privacy Rights)</a><ul class="toc-list"><li><a href="#notice-at-collection">5.1 Notice at Collection</a></li><li><a href="#categories-of-personal-information-collected">5.2 Categories of Personal Information Collected</a></li><li><a href="#sources-of-personal-information">5.3 Sources of Personal Information</a></li><li><a href="#use-of-personal-information">5.4 Use of Personal Information</a></li><li><a href="#disclosure-of-personal-information">5.5 Disclosure of Personal Information</a></li><li><a href="#categories-of-recipients-to-whom-we-disclose-personal-information">5.6 Categories of Recipients to Whom We Disclose Personal Information</a></li><li><a href="#sale-or-sharing-of-personal-information">5.7 Sale or Sharing of Personal Information</a></li><li><a href="#retention-of-personal-information">5.8 Retention of Personal Information</a></li><li><a href="#personal-information-of-minors-under-16-years-of-age">5.9 Personal Information of Minors Under 16 Years of Age</a></li><li><a href="#your-rights-under-the-ccpa-cpra">5.10 Your Rights under the CCPA/CPRA</a></li><li><a href="#exercising-your-ccpa-cpra-data-protection-rights">5.11 Exercising Your CCPA/CPRA Data Protection Rights</a></li><li><a href="#do-not-sell-or-share-my-personal-information">5.12 Do Not Sell or Share My Personal Information</a><ul class="toc-list"><li><a href="#opt-out-preference-signals-global-privacy-control">5.12.1 Opt-Out Preference Signals (Global Privacy Control)</a></li><li><a href="#website">5.12.2 Website</a></li><li><a href="#mobile-devices">5.12.3 Mobile Devices</a></li></ul></li><li><a href="#limit-the-use-or-disclosure-of-my-sensitive-personal-information">5.13 Limit the Use or Disclosure of My Sensitive Personal Information</a></li></ul></li><li><a href="#your-us-state-privacy-rights">6. Your US State Privacy Rights</a><ul class="toc-list"><li><a href="#personal-data-we-process-and-share">6.1 Personal Data We Process and Share</a></li><li><a href="#your-rights-under-the-us-state-privacy-laws">6.2 Your Rights under the US State Privacy Laws</a></li><li><a href="#sale-of-personal-data-and-targeted-advertising">6.3 Sale of Personal Data and Targeted Advertising</a></li><li><a href="#exercising-your-rights">6.4 Exercising Your Rights</a></li><li><a href="#appeals">6.5 Appeals</a></li></ul></li><li><a href="#do-not-track-policy-as-required-by-california-online-privacy-protection-act-caloppa">7. "Do Not Track" Policy as Required by California Online Privacy Protection Act (CalOPPA)</a></li><li><a href="#your-california-privacy-rights-california-s-shine-the-light-law">8. Your California Privacy Rights (California's Shine the Light law)</a></li><li><a href="#california-privacy-rights-for-minor-users-california-business-and-professions-code-section-22581">9. California Privacy Rights for Minor Users (California Business and Professions Code Section 22581)</a></li><li><a href="#children-s-and-minors-privacy">10. Children's and Minors' Privacy</a></li><li><a href="#links-to-other-websites">11. Links to Other Websites</a></li><li><a href="#changes-to-this-privacy-policy">12. Changes to this Privacy Policy</a></li><li><a href="#contact-us">13. Contact Us</a></li></ul>
+<h2 id="interpretation-and-definitions">1. Interpretation and Definitions<a class="heading-anchor" href="#interpretation-and-definitions" aria-label="Link to this section"></a></h2>
 <h3>Interpretation</h3>
 <p>The words whose initial letters are capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.</p>
 <h3>Definitions</h3>
@@ -148,26 +171,26 @@
 <p>Under GDPR, You can be referred to as the Data Subject since You are the individual using the Service.</p>
 </li>
 </ul>
-<h2 id="collecting-and-using-your-personal-information">2. Collecting and Using Your Personal Information<a class="heading-anchor" href="#collecting-and-using-your-personal-information" aria-label="Link to this section">#</a></h2>
-<h3 id="types-of-data-collected">2.1 Types of Data Collected <a class="heading-anchor" href="#types-of-data-collected" aria-label="Link to this section">#</a></h3>
-<h4 id="personal-data">2.1.1 Personal Data <a class="heading-anchor" href="#personal-data" aria-label="Link to this section">#</a></h4>
+<h2 id="collecting-and-using-your-personal-information">2. Collecting and Using Your Personal Information<a class="heading-anchor" href="#collecting-and-using-your-personal-information" aria-label="Link to this section"></a></h2>
+<h3 id="types-of-data-collected">2.1 Types of Data Collected <a class="heading-anchor" href="#types-of-data-collected" aria-label="Link to this section"></a></h3>
+<h4 id="personal-data">2.1.1 Personal Data <a class="heading-anchor" href="#personal-data" aria-label="Link to this section"></a></h4>
 <p>While using Our Service, We may ask You to provide Us with certain personally identifiable information that can be used to contact or identify You. Personally identifiable information may include, but is not limited to:</p>
 <ul>
 <li>Username</li>
 </ul>
-<h4 id="usage-data">2.1.2 Usage Data <a class="heading-anchor" href="#usage-data" aria-label="Link to this section">#</a></h4>
+<h4 id="usage-data">2.1.2 Usage Data <a class="heading-anchor" href="#usage-data" aria-label="Link to this section"></a></h4>
 <p>Usage Data is collected automatically when using the Service.</p>
 <p>Usage Data may include information such as Your Device's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of Our Service that You visit, the time and date of Your visit, the time spent on those pages, unique device identifiers and other diagnostic data.</p>
 <p>When You access the Service by or through a mobile device, We may collect certain information automatically, including, but not limited to, the type of mobile device You use, Your mobile device's unique ID, the IP address of Your mobile device, Your mobile operating system, the type of mobile Internet browser You use, unique device identifiers and other diagnostic data.</p>
 <p>We may also collect information that Your browser sends whenever You visit Our Service or when You access the Service by or through a mobile device.</p>
-<h4 id="tracking-technologies-and-cookies">2.1.3 Tracking Technologies and Cookies <a class="heading-anchor" href="#tracking-technologies-and-cookies" aria-label="Link to this section">#</a></h4>
+<h4 id="tracking-technologies-and-cookies">2.1.3 Tracking Technologies and Cookies <a class="heading-anchor" href="#tracking-technologies-and-cookies" aria-label="Link to this section"></a></h4>
 <p>We use tracking technologies (such as cookies) to track the activity and to improve Our Service. The technologies We use may include:</p>
 <ul>
 <li><strong>Cookies or Browser Cookies.</strong> A cookie is a small file placed on Your Device. You can instruct Your browser to refuse all Cookies or to indicate when a Cookie is being sent. However, if You do not accept Cookies, You may not be able to use some parts of Our Service.</li>
 <li><strong>Web Beacons.</strong> Certain sections of Our Service may contain small electronic files known as web beacons (also referred to as clear gifs, pixel tags, and single-pixel gifs) that permit the Company, for example, to count users who have visited those pages and for other related website statistics (for example, recording the popularity of a certain section and verifying system and server integrity).</li>
 </ul>
 <p>Cookies can be "Persistent" or "Session" Cookies. Persistent Cookies remain on Your personal computer or mobile device when You go offline, while Session Cookies are deleted as soon as You close Your web browser.</p>
-<p>Where required by law, We use non-essential cookies (that is, Cookies other than the Necessary / Essential Cookies described below) only with Your consent. You can withdraw or change Your consent at any time using Our cookie preferences tool (if available) or through Your browser/device settings. Withdrawing consent does not affect the lawfulness of processing based on consent before its withdrawal.</p>
+<p>Where required by law, We use non-essential cookies (that is, Cookies other than the Necessary / Essential Cookies described below) only with Your consent. You can withdraw or change Your consent at any time using the "Privacy and cookie settings" link at the bottom of every page (shown where consent is required) or through Your browser/device settings. Withdrawing consent does not affect the lawfulness of processing based on consent before its withdrawal.</p>
 <p>We use both Session and Persistent Cookies for the purposes set out below:</p>
 <ul>
 <li>
@@ -201,7 +224,7 @@
 <p>Purpose: These Cookies are used to select and deliver advertisements on the Website that are more likely to be of interest to You, to limit the number of times You see the same advertisement, and to measure the effectiveness of advertising campaigns. They may use information about Your browsing activity to group You with other users who have similar interests.</p>
 </li>
 </ul>
-<h3 id="use-of-your-personal-data">2.2 Use of Your Personal Data <a class="heading-anchor" href="#use-of-your-personal-data" aria-label="Link to this section">#</a></h3>
+<h3 id="use-of-your-personal-data">2.2 Use of Your Personal Data <a class="heading-anchor" href="#use-of-your-personal-data" aria-label="Link to this section"></a></h3>
 <p>The Company may use Personal Data for the following purposes:</p>
 <ul>
 <li>
@@ -237,7 +260,7 @@
 <li><strong>With other users:</strong> If Our Service offers public areas, when You share Personal Data or otherwise interact in the public areas with other users, such information may be viewed by all users and may be publicly distributed outside the Service.</li>
 <li><strong>With Your consent</strong>: We may disclose Your Personal Data for any other purpose with Your consent.</li>
 </ul>
-<h3 id="retention-of-your-personal-data">2.3 Retention of Your Personal Data <a class="heading-anchor" href="#retention-of-your-personal-data" aria-label="Link to this section">#</a></h3>
+<h3 id="retention-of-your-personal-data">2.3 Retention of Your Personal Data <a class="heading-anchor" href="#retention-of-your-personal-data" aria-label="Link to this section"></a></h3>
 <p>The Company will retain Your Personal Data only for as long as is necessary for the purposes set out in this Privacy Policy. We will retain and use Your Personal Data to the extent necessary to comply with Our legal obligations (for example, if We are required to retain Your data to comply with applicable laws), resolve disputes, and enforce Our legal agreements and policies.</p>
 <p>We do not use fixed retention periods. We keep each category of Personal Data only for as long as the purposes it was collected for require, and decide how long by taking into account:</p>
 <ul>
@@ -260,20 +283,20 @@
 <li>Backups: Residual copies may remain in backups until those backups are deleted or overwritten, and are not restored except where necessary for security, disaster recovery, or legal compliance.</li>
 <li>Anonymization: In some cases, We convert Personal Data into anonymous statistical data that cannot be linked back to You. This anonymized data may be retained indefinitely for research and analytics.</li>
 </ul>
-<h3 id="transfer-of-your-personal-data">2.4 Transfer of Your Personal Data <a class="heading-anchor" href="#transfer-of-your-personal-data" aria-label="Link to this section">#</a></h3>
+<h3 id="transfer-of-your-personal-data">2.4 Transfer of Your Personal Data <a class="heading-anchor" href="#transfer-of-your-personal-data" aria-label="Link to this section"></a></h3>
 <p>Your information, including Personal Data, is processed at the Company's operating offices and in any other places where the parties involved in the processing are located. This means that this information may be transferred to — and maintained on — computers located outside of Your state, province, country or other governmental jurisdiction where the data protection laws may differ from those of Your jurisdiction.</p>
 <p>Where required by applicable law, We will ensure that international transfers of Your Personal Data are subject to appropriate safeguards and, where relevant, supplementary measures. The Company will take all steps reasonably necessary to ensure that Your data is treated securely and in accordance with this Privacy Policy and no transfer of Your Personal Data will take place to an organization or a country unless there are adequate controls in place, including the security of Your data and other personal information.</p>
-<h3 id="delete-your-personal-data">2.5 Delete Your Personal Data <a class="heading-anchor" href="#delete-your-personal-data" aria-label="Link to this section">#</a></h3>
+<h3 id="delete-your-personal-data">2.5 Delete Your Personal Data <a class="heading-anchor" href="#delete-your-personal-data" aria-label="Link to this section"></a></h3>
 <p>You have the right to delete or request that We assist in deleting the Personal Data that We have collected about You.</p>
 <p>Our Service may give You the ability to delete certain information about You from within the Service.</p>
 <p>You may update, amend, or delete Your information at any time by signing in to Your Account, if You have one, and visiting the account settings section that allows You to manage Your personal information. You may also contact Us to request access to, correct, or delete any Personal Data that You have provided to Us.</p>
 <p>Please note, however, that We may need to retain certain information when We have a legal obligation or lawful basis to do so.</p>
-<h3 id="disclosure-of-your-personal-data">2.6 Disclosure of Your Personal Data <a class="heading-anchor" href="#disclosure-of-your-personal-data" aria-label="Link to this section">#</a></h3>
-<h4 id="business-transactions">2.6.1 Business Transactions <a class="heading-anchor" href="#business-transactions" aria-label="Link to this section">#</a></h4>
+<h3 id="disclosure-of-your-personal-data">2.6 Disclosure of Your Personal Data <a class="heading-anchor" href="#disclosure-of-your-personal-data" aria-label="Link to this section"></a></h3>
+<h4 id="business-transactions">2.6.1 Business Transactions <a class="heading-anchor" href="#business-transactions" aria-label="Link to this section"></a></h4>
 <p>If the Company is involved in a merger, acquisition or asset sale, Your Personal Data may be transferred. We will provide notice before Your Personal Data is transferred and becomes subject to a different Privacy Policy.</p>
-<h4 id="law-enforcement">2.6.2 Law Enforcement <a class="heading-anchor" href="#law-enforcement" aria-label="Link to this section">#</a></h4>
+<h4 id="law-enforcement">2.6.2 Law Enforcement <a class="heading-anchor" href="#law-enforcement" aria-label="Link to this section"></a></h4>
 <p>Under certain circumstances, the Company may disclose Your Personal Data if required to do so by law or in response to valid requests by public authorities (e.g. a court or a government agency).</p>
-<h4 id="other-legal-requirements">2.6.3 Other Legal Requirements <a class="heading-anchor" href="#other-legal-requirements" aria-label="Link to this section">#</a></h4>
+<h4 id="other-legal-requirements">2.6.3 Other Legal Requirements <a class="heading-anchor" href="#other-legal-requirements" aria-label="Link to this section"></a></h4>
 <p>The Company may disclose Your Personal Data in the good-faith belief that such action is necessary to:</p>
 <ul>
 <li>Comply with a legal obligation</li>
@@ -282,12 +305,12 @@
 <li>Protect the personal safety of Users of the Service or the public</li>
 <li>Protect against legal liability</li>
 </ul>
-<h3 id="security-of-your-personal-data">2.7 Security of Your Personal Data <a class="heading-anchor" href="#security-of-your-personal-data" aria-label="Link to this section">#</a></h3>
+<h3 id="security-of-your-personal-data">2.7 Security of Your Personal Data <a class="heading-anchor" href="#security-of-your-personal-data" aria-label="Link to this section"></a></h3>
 <p>The security of Your Personal Data is important to Us, but remember that no method of transmission over the Internet, or method of electronic storage, is 100% secure. While We strive to use commercially reasonable means to protect Your Personal Data, We cannot guarantee its absolute security.</p>
-<h2 id="detailed-information-on-the-processing-of-your-personal-data">3. Detailed Information on the Processing of Your Personal Data<a class="heading-anchor" href="#detailed-information-on-the-processing-of-your-personal-data" aria-label="Link to this section">#</a></h2>
+<h2 id="detailed-information-on-the-processing-of-your-personal-data">3. Detailed Information on the Processing of Your Personal Data<a class="heading-anchor" href="#detailed-information-on-the-processing-of-your-personal-data" aria-label="Link to this section"></a></h2>
 <p>The Service Providers We use may have access to Your Personal Data. These third-party vendors collect, store, use, process and transfer information about Your activity on Our Service in accordance with their Privacy Policies.</p>
 <p>Where required by applicable law (including in the EEA and the UK), We deploy the non-essential cookies and similar technologies used by Our Service Providers, as described in this section, only with Your prior consent, and You may withdraw that consent at any time as described in the "Tracking Technologies and Cookies" section. The opt-out tools, links, and browser add-ons referenced in this section are additional choices made available to You; they do not replace, and are not a substitute for, Your right to give or withdraw consent where consent is required.</p>
-<h3 id="analytics">3.1 Analytics <a class="heading-anchor" href="#analytics" aria-label="Link to this section">#</a></h3>
+<h3 id="analytics">3.1 Analytics <a class="heading-anchor" href="#analytics" aria-label="Link to this section"></a></h3>
 <p>We may use third-party Service Providers to monitor and analyze the use of Our Service.</p>
 <p>Depending on the provider and how the relevant tool is configured, these analytics providers may also use the information collected on Our Service for their own purposes, including to improve their own services. If You are a California resident, please see the "Sale or Sharing of Personal Information" and "Do Not Sell or Share My Personal Information" sections of this Privacy Policy for more information about these disclosures and Your opt-out choices.</p>
 <ul>
@@ -298,7 +321,7 @@
 <p><a href="https://policies.google.com/privacy" rel="external nofollow noopener" target="_blank">Read their Privacy Policy here.</a></p>
 </li>
 </ul>
-<h3 id="advertising">3.2 Advertising <a class="heading-anchor" href="#advertising" aria-label="Link to this section">#</a></h3>
+<h3 id="advertising">3.2 Advertising <a class="heading-anchor" href="#advertising" aria-label="Link to this section"></a></h3>
 <p>We may use Service Providers to show advertisements to You to help support and maintain Our Service.</p>
 <ul>
 <li>
@@ -307,28 +330,8 @@
 <p>You may opt out of the use of the DoubleClick Cookie for interest-based advertising by visiting the <a href="https://adssettings.google.com/" rel="external nofollow noopener" target="_blank">Google Ads Settings</a> web page</p>
 </li>
 </ul>
-<h3 id="youtube-api-services">3.3 YouTube API Services <a class="heading-anchor" href="#youtube-api-services" aria-label="Link to this section">#</a></h3>
-<p>Our Service uses YouTube API Services to display and provide access to YouTube content, such as videos, channels and playlists. YouTube API Services are provided by YouTube, which is operated by Google LLC. By using the features of Our Service that rely on YouTube API Services, You agree to be bound by the <a href="https://www.youtube.com/t/terms" rel="external nofollow noopener" target="_blank">YouTube Terms of Service</a>.</p>
-<p>Google collects and uses information through YouTube API Services in accordance with the <a href="http://www.google.com/policies/privacy" rel="external nofollow noopener" target="_blank">Google Privacy Policy</a>.</p>
-<h4 id="information-we-access-collect-store-and-use">3.3.1 Information We Access, Collect, Store and Use <a class="heading-anchor" href="#information-we-access-collect-store-and-use" aria-label="Link to this section">#</a></h4>
-<p>Through YouTube API Services, We may access, collect, store and use:</p>
-<ul>
-<li>Public YouTube data, such as the titles, descriptions, thumbnails and statistics of videos, channels and playlists</li>
-<li>If You connect Your Google or YouTube account to Our Service, the account information You authorize Us to access, such as Your YouTube channel information, playlists and subscriptions, and the authorization tokens that allow Us to access that information</li>
-<li>Usage Data, such as Your IP address, browser type, Device information and Your interactions with YouTube content, when the YouTube embedded player loads or plays on Our Service</li>
-</ul>
-<h4 id="how-we-use-process-and-share-this-information">3.3.2 How We Use, Process and Share This Information <a class="heading-anchor" href="#how-we-use-process-and-share-this-information" aria-label="Link to this section">#</a></h4>
-<p>We use the information obtained through YouTube API Services to provide, maintain and improve the features of Our Service that rely on YouTube API Services.</p>
-<p>We share this information with Google and YouTube as necessary for YouTube API Services to work, with Our Service Providers as described in this Privacy Policy, and when required by law. We do not sell the information We obtain through YouTube API Services.</p>
-<p>YouTube content displayed on Our Service, including advertisements, is served by YouTube and Google, which are third parties.</p>
-<p>YouTube, Google and the YouTube embedded player may place, access or recognize cookies or similar technologies on Your Device or browser. You can learn more about how We use cookies in the "Tracking Technologies and Cookies" section.</p>
-<h4 id="storage-deletion-and-revoking-access">3.3.3 Storage, Deletion and Revoking Access <a class="heading-anchor" href="#storage-deletion-and-revoking-access" aria-label="Link to this section">#</a></h4>
-<p>We keep authorization tokens only as long as needed to provide the features You authorized. We delete or refresh all other information obtained through YouTube API Services at least every 30 days.</p>
-<p>You can request that We delete the stored data related to You by contacting Us. We delete that data within 7 days of Your request. Deleting the data We store does not delete the data stored by YouTube. To delete data stored by YouTube, use YouTube or another application authorized by YouTube.</p>
-<p>In addition to Our normal procedure for deleting stored data, You can revoke Our access to Your data at any time through the <a href="https://security.google.com/settings/security/permissions" rel="external nofollow noopener" target="_blank">Google security settings page</a>. When You revoke access, We delete the stored data related to You that We obtained through YouTube API Services within 30 days.</p>
-<p>If You have questions or complaints about how We handle information obtained through YouTube API Services, You can contact Us as described in the "Contact Us" section.</p>
-<h2 id="gdpr-privacy">4. GDPR Privacy<a class="heading-anchor" href="#gdpr-privacy" aria-label="Link to this section">#</a></h2>
-<h3 id="legal-basis-for-processing-personal-data-under-gdpr">4.1 Legal Basis for Processing Personal Data under GDPR <a class="heading-anchor" href="#legal-basis-for-processing-personal-data-under-gdpr" aria-label="Link to this section">#</a></h3>
+<h2 id="gdpr-privacy">4. GDPR Privacy<a class="heading-anchor" href="#gdpr-privacy" aria-label="Link to this section"></a></h2>
+<h3 id="legal-basis-for-processing-personal-data-under-gdpr">4.1 Legal Basis for Processing Personal Data under GDPR <a class="heading-anchor" href="#legal-basis-for-processing-personal-data-under-gdpr" aria-label="Link to this section"></a></h3>
 <p>We may process Personal Data under the following conditions:</p>
 <ul>
 <li><strong>Consent:</strong> You have given Your consent for processing Personal Data for one or more specific purposes.</li>
@@ -346,7 +349,7 @@
 <li><strong>Legal obligation:</strong> retaining transaction, tax, and accounting records, and responding to lawful requests from courts and public authorities.</li>
 </ul>
 <p>Where the provision of Personal Data is a statutory or contractual requirement, or necessary to enter into a contract with Us, We will make this clear at or before the point of collection, including whether You are obliged to provide the Personal Data and the possible consequences of not providing it. If You have questions about the legal basis for any specific processing activity, please contact Us.</p>
-<h3 id="international-transfer-of-personal-data">4.2 International Transfer of Personal Data <a class="heading-anchor" href="#international-transfer-of-personal-data" aria-label="Link to this section">#</a></h3>
+<h3 id="international-transfer-of-personal-data">4.2 International Transfer of Personal Data <a class="heading-anchor" href="#international-transfer-of-personal-data" aria-label="Link to this section"></a></h3>
 <p>We may transfer, store, and process Personal Data in countries other than the country in which You are located, including countries outside the European Economic Area ("EEA") and the United Kingdom ("UK"), where data protection laws may differ.</p>
 <p>Where We transfer Personal Data outside the EEA/UK to a country that has not been recognized as providing an adequate level of protection, We rely on appropriate safeguards, such as:</p>
 <ul>
@@ -355,7 +358,7 @@
 <li>Supplementary measures where appropriate, such as encryption in transit and at rest, access controls, data minimization, and vendor security reviews.</li>
 </ul>
 <p>We transfer Personal Data internationally only as needed to provide the Service and to work with Our Service Providers (for example, hosting, analytics, email delivery). You may contact Us using the details in the "Contact Us" section of Our Privacy Policy to request further information about the safeguards We use for international transfers, including copies of relevant contractual protections (redacted where necessary).</p>
-<h3 id="your-rights-under-the-gdpr">4.3 Your Rights under the GDPR <a class="heading-anchor" href="#your-rights-under-the-gdpr" aria-label="Link to this section">#</a></h3>
+<h3 id="your-rights-under-the-gdpr">4.3 Your Rights under the GDPR <a class="heading-anchor" href="#your-rights-under-the-gdpr" aria-label="Link to this section"></a></h3>
 <p>The Company undertakes to respect the confidentiality of Your Personal Data and to guarantee You can exercise Your rights.</p>
 <p>You have the right under this Privacy Policy, and by law where the GDPR, or the UK GDPR and the UK Data Protection Act 2018, applies to Our processing of Your Personal Data (including, in particular, if You are in the European Economic Area (EEA) or the United Kingdom (UK)), to:</p>
 <ul>
@@ -367,14 +370,14 @@
 <li><strong>Request the transfer of Your Personal Data.</strong> We will provide to You, or to a third-party You have chosen, Your Personal Data in a structured, commonly used, machine-readable format. Please note that this right only applies to automated information which You initially provided consent for Us to use or where We used the information to perform a contract with You.</li>
 <li><strong>Withdraw Your consent.</strong> You have the right to withdraw Your consent to Our use of Your Personal Data. If You withdraw Your consent, We may not be able to provide You with access to certain specific functionalities of the Service.</li>
 </ul>
-<h3 id="exercising-of-your-gdpr-data-protection-rights">4.4 Exercising of Your GDPR Data Protection Rights <a class="heading-anchor" href="#exercising-of-your-gdpr-data-protection-rights" aria-label="Link to this section">#</a></h3>
+<h3 id="exercising-of-your-gdpr-data-protection-rights">4.4 Exercising of Your GDPR Data Protection Rights <a class="heading-anchor" href="#exercising-of-your-gdpr-data-protection-rights" aria-label="Link to this section"></a></h3>
 <p>You may exercise any of the rights described above by contacting Us. Please note that We may ask You to verify Your identity before responding to such requests. If You make a request, We will try Our best to respond to You as soon as possible. We generally respond within one month, and may extend by two further months where necessary, in accordance with applicable law.</p>
 <p>You have the right to complain to a supervisory authority about Our collection and use of Your Personal Data. If You are in the EEA, please contact Your local data protection authority. If You are in the UK, You can complain to the Information Commissioner's Office (ICO).</p>
-<h3 id="automated-decision-making">4.5 Automated Decision-Making <a class="heading-anchor" href="#automated-decision-making" aria-label="Link to this section">#</a></h3>
+<h3 id="automated-decision-making">4.5 Automated Decision-Making <a class="heading-anchor" href="#automated-decision-making" aria-label="Link to this section"></a></h3>
 <p>We do not make decisions based solely on automated processing, including profiling, that produce legal effects concerning You or similarly significantly affect You. If this changes, We will update this Privacy Policy and provide the information and safeguards required by the GDPR.</p>
-<h2 id="ccpa-cpra-privacy-notice-california-privacy-rights">5. CCPA/CPRA Privacy Notice (California Privacy Rights)<a class="heading-anchor" href="#ccpa-cpra-privacy-notice-california-privacy-rights" aria-label="Link to this section">#</a></h2>
+<h2 id="ccpa-cpra-privacy-notice-california-privacy-rights">5. CCPA/CPRA Privacy Notice (California Privacy Rights)<a class="heading-anchor" href="#ccpa-cpra-privacy-notice-california-privacy-rights" aria-label="Link to this section"></a></h2>
 <p>This privacy notice section for California residents supplements the information contained in Our Privacy Policy and it applies solely to visitors, users, and others who reside in the State of California.</p>
-<h3 id="notice-at-collection">5.1 Notice at Collection <a class="heading-anchor" href="#notice-at-collection" aria-label="Link to this section">#</a></h3>
+<h3 id="notice-at-collection">5.1 Notice at Collection <a class="heading-anchor" href="#notice-at-collection" aria-label="Link to this section"></a></h3>
 <p>This Notice at Collection tells California residents, at or before the point of collection, which categories of Personal Information We collect, why We collect them, whether We sell or share them, and how long We keep them.</p>
 <ul>
 <li><strong>Category A: Identifiers</strong>, such as Your name, email address, IP address and online identifiers
@@ -402,7 +405,7 @@
 <p>You can opt out of the sale and sharing of Your Personal Information at any time, as described in the "Do Not Sell or Share My Personal Information" section.</p>
 <p>Third parties, such as Our analytics and advertising providers, also collect Personal Information through Our Service. The "Detailed Information on the Processing of Your Personal Data" section names them and describes how they use it.</p>
 <p>The other sections of this CCPA/CPRA Privacy Notice describe each category, the sources We collect it from, and Your rights in more detail.</p>
-<h3 id="categories-of-personal-information-collected">5.2 Categories of Personal Information Collected <a class="heading-anchor" href="#categories-of-personal-information-collected" aria-label="Link to this section">#</a></h3>
+<h3 id="categories-of-personal-information-collected">5.2 Categories of Personal Information Collected <a class="heading-anchor" href="#categories-of-personal-information-collected" aria-label="Link to this section"></a></h3>
 <p>We collect information that identifies, relates to, describes, references, is capable of being associated with, or could reasonably be linked, directly or indirectly, with a particular Consumer or Device. The following is a list of categories of personal information which We may collect or may have collected from California residents within the last twelve (12) months.</p>
 <p>The categories and examples provided in the list below are those defined in the CCPA/CPRA. Listing a category does not mean that every type of information it describes was in fact collected by Us. It means only that, to the best of Our knowledge, some information within that category may be, or may have been, collected. Certain categories would be collected only if You provided that information to Us directly.</p>
 <ul>
@@ -479,7 +482,7 @@
 </ul>
 </li>
 </ul>
-<h3 id="sources-of-personal-information">5.3 Sources of Personal Information <a class="heading-anchor" href="#sources-of-personal-information" aria-label="Link to this section">#</a></h3>
+<h3 id="sources-of-personal-information">5.3 Sources of Personal Information <a class="heading-anchor" href="#sources-of-personal-information" aria-label="Link to this section"></a></h3>
 <p>We obtain the categories of personal information listed above from the following categories of sources:</p>
 <ul>
 <li><strong>Directly from You</strong>. For example, from the forms You complete on Our Service, from preferences You express or provide through Our Service.</li>
@@ -487,7 +490,7 @@
 <li><strong>Automatically from You</strong>. For example, through cookies We or Our Service Providers set on Your Device as You navigate through Our Service.</li>
 <li><strong>From Service Providers</strong>. For example, third-party vendors to monitor and analyze the use of Our Service, third-party vendors to provide advertising on Our Service, or other third-party vendors that We use to provide the Service to You.</li>
 </ul>
-<h3 id="use-of-personal-information">5.4 Use of Personal Information <a class="heading-anchor" href="#use-of-personal-information" aria-label="Link to this section">#</a></h3>
+<h3 id="use-of-personal-information">5.4 Use of Personal Information <a class="heading-anchor" href="#use-of-personal-information" aria-label="Link to this section"></a></h3>
 <p>We may use or disclose Personal Information We collect for "business purposes" or "commercial purposes" (as defined under the CCPA/CPRA), which may include the following examples:</p>
 <ul>
 <li>To operate Our Service and provide You with Our Service.</li>
@@ -501,7 +504,7 @@
 </ul>
 <p>Please note that the examples provided above are illustrative and not intended to be exhaustive. For more details on how We use this information, please refer to the "Use of Your Personal Data" section.</p>
 <p>If We decide to collect additional categories of Personal Information or use the Personal Information We collected for materially different, unrelated, or incompatible purposes, We will update this Privacy Policy.</p>
-<h3 id="disclosure-of-personal-information">5.5 Disclosure of Personal Information <a class="heading-anchor" href="#disclosure-of-personal-information" aria-label="Link to this section">#</a></h3>
+<h3 id="disclosure-of-personal-information">5.5 Disclosure of Personal Information <a class="heading-anchor" href="#disclosure-of-personal-information" aria-label="Link to this section"></a></h3>
 <p>We may use or disclose and may have used or disclosed in the last twelve (12) months the following categories of Personal Information for business or commercial purposes:</p>
 <ul>
 <li>
@@ -516,7 +519,7 @@
 </ul>
 <p>The categories listed above are those defined in the CCPA/CPRA. Listing a category does not mean that every type of information it describes was in fact disclosed. It means only that, to the best of Our knowledge, some information within that category may be, or may have been, disclosed.</p>
 <p>When We disclose Personal Information to a Service Provider or contractor for a business purpose, We enter into a contract that describes the purpose, requires the recipient to keep that Personal Information confidential, and prohibits the recipient from using it for any purpose other than the limited and specified purposes stated in the contract, consistent with the CCPA/CPRA.</p>
-<h3 id="categories-of-recipients-to-whom-we-disclose-personal-information">5.6 Categories of Recipients to Whom We Disclose Personal Information <a class="heading-anchor" href="#categories-of-recipients-to-whom-we-disclose-personal-information" aria-label="Link to this section">#</a></h3>
+<h3 id="categories-of-recipients-to-whom-we-disclose-personal-information">5.6 Categories of Recipients to Whom We Disclose Personal Information <a class="heading-anchor" href="#categories-of-recipients-to-whom-we-disclose-personal-information" aria-label="Link to this section"></a></h3>
 <p>We may disclose, and may have disclosed in the preceding twelve (12) months, the categories of Personal Information identified below to the following categories of recipients for the business purposes described in this Privacy Policy:</p>
 <ul>
 <li>
@@ -529,7 +532,7 @@
 <p><strong>Category F: Internet or other similar network activity</strong> — Service Providers, including analytics providers, Our affiliates, analytics and advertising vendors that may use the information for their own purposes (see the "Sale or Sharing of Personal Information" section), and third-party vendors to whom You or Your agents authorize Us to disclose Personal Information in connection with products or services We provide to You.</p>
 </li>
 </ul>
-<h3 id="sale-or-sharing-of-personal-information">5.7 Sale or Sharing of Personal Information <a class="heading-anchor" href="#sale-or-sharing-of-personal-information" aria-label="Link to this section">#</a></h3>
+<h3 id="sale-or-sharing-of-personal-information">5.7 Sale or Sharing of Personal Information <a class="heading-anchor" href="#sale-or-sharing-of-personal-information" aria-label="Link to this section"></a></h3>
 <p>As defined in the CCPA/CPRA, "sell" and "sale" mean selling, renting, releasing, disclosing, disseminating, making available, transferring, or otherwise communicating orally, in writing, or by electronic or other means, a Consumer's personal information by the Business to a third party for valuable consideration. This means that We may have received some kind of benefit in return for sharing personal information, but not necessarily a monetary benefit.</p>
 <p>As defined in the CCPA/CPRA, "share" and "sharing" mean disclosing, making available, or otherwise communicating a Consumer's personal information by the Business to a third party for cross-context behavioral advertising, whether or not for monetary or other valuable consideration.</p>
 <p>We sell or share Personal Information as those terms are defined in the CCPA/CPRA. We do not sell Personal Information in exchange for money. However, We disclose online identifiers and Internet activity information to third-party vendors in ways that constitute "selling" or "sharing" under the CCPA/CPRA, as described below.</p>
@@ -550,14 +553,14 @@
 </li>
 </ul>
 <p>The categories listed above are those defined in the CCPA/CPRA. Listing a category does not mean that every type of information it describes was in fact sold or shared. It means only that, to the best of Our knowledge, some information within that category may be, or may have been, sold or shared.</p>
-<h3 id="retention-of-personal-information">5.8 Retention of Personal Information <a class="heading-anchor" href="#retention-of-personal-information" aria-label="Link to this section">#</a></h3>
+<h3 id="retention-of-personal-information">5.8 Retention of Personal Information <a class="heading-anchor" href="#retention-of-personal-information" aria-label="Link to this section"></a></h3>
 <p>We retain California residents' Personal Information for as long as reasonably necessary to achieve the purposes described in this Privacy Policy (including the purposes disclosed in this CCPA/CPRA notice), taking into account: (i) how long We need the information to provide and maintain the Service and Your Account; (ii) whether You have requested deletion (subject to applicable exceptions); (iii) Our legal, tax, accounting, and regulatory obligations; (iv) security, fraud prevention, and abuse monitoring needs; and (v) the time periods needed to resolve disputes and enforce Our agreements.</p>
 <p>We do not use fixed retention periods. The "Retention of Your Personal Data" section of Our Privacy Policy describes the criteria We use to decide how long We keep each category, and We may retain certain information longer where required or permitted by law (for example, to comply with recordkeeping obligations or to establish, exercise, or defend legal claims).</p>
-<h3 id="personal-information-of-minors-under-16-years-of-age">5.9 Personal Information of Minors Under 16 Years of Age <a class="heading-anchor" href="#personal-information-of-minors-under-16-years-of-age" aria-label="Link to this section">#</a></h3>
+<h3 id="personal-information-of-minors-under-16-years-of-age">5.9 Personal Information of Minors Under 16 Years of Age <a class="heading-anchor" href="#personal-information-of-minors-under-16-years-of-age" aria-label="Link to this section"></a></h3>
 <p>We do not knowingly collect personal information from minors under the age of 16 through Our Service, although certain third-party websites that We link to may do so. These third-party websites have their own terms of use and privacy policies and We encourage parents and legal guardians to monitor their children's Internet usage and instruct their children to never provide information on other websites without their permission.</p>
 <p>We do not sell the Personal Information of Consumers We actually know are less than 16 years of age, unless We receive affirmative authorization (the "right to opt-in") from the parent or guardian of a Consumer less than 16 years of age. Consumers who opt-in to the sale of Personal Information may opt out of future sales at any time. To exercise the right to opt-out, You (or Your authorized representative) may submit a request to Us by contacting Us.</p>
 <p>If You have reason to believe that a child under the age of 16 has provided Us with personal information, please contact Us with sufficient detail to enable Us to delete that information.</p>
-<h3 id="your-rights-under-the-ccpa-cpra">5.10 Your Rights under the CCPA/CPRA <a class="heading-anchor" href="#your-rights-under-the-ccpa-cpra" aria-label="Link to this section">#</a></h3>
+<h3 id="your-rights-under-the-ccpa-cpra">5.10 Your Rights under the CCPA/CPRA <a class="heading-anchor" href="#your-rights-under-the-ccpa-cpra" aria-label="Link to this section"></a></h3>
 <p>The CCPA/CPRA provides California residents with specific rights regarding their personal information. If You are a resident of California, You have the following rights:</p>
 <ul>
 <li><strong>The right to notice.</strong> You have the right to be notified which categories of Personal Information are being collected and the purposes for which the Personal Information is being used.</li>
@@ -601,7 +604,7 @@
 </ul>
 </li>
 </ul>
-<h3 id="exercising-your-ccpa-cpra-data-protection-rights">5.11 Exercising Your CCPA/CPRA Data Protection Rights <a class="heading-anchor" href="#exercising-your-ccpa-cpra-data-protection-rights" aria-label="Link to this section">#</a></h3>
+<h3 id="exercising-your-ccpa-cpra-data-protection-rights">5.11 Exercising Your CCPA/CPRA Data Protection Rights <a class="heading-anchor" href="#exercising-your-ccpa-cpra-data-protection-rights" aria-label="Link to this section"></a></h3>
 <p>Please see the "Do Not Sell or Share My Personal Information" section and "Limit the Use or Disclosure of My Sensitive Personal Information" section for more information on how to opt out and limit the use of sensitive information collected.</p>
 <p>Additionally, in order to exercise any of Your rights under the CCPA/CPRA, and if You are a California resident, You can contact Us:</p>
 <ul>
@@ -622,12 +625,12 @@
 <p>No later than 10 business days after receiving a request to know, delete, or correct, We will confirm receipt and provide general information about how We will process and verify the request and when You should expect a response, unless We have already granted or denied the request. We will respond no later than 45 calendar days after receipt. If reasonably necessary, We may extend the response period once by an additional 45 calendar days. If We do, We will notify You during the initial 45-day period and explain the reason for the extension.</p>
 <p>Unless You request a longer period, Our response to a request to know will cover the preceding 12 months. You may request information collected on or after January 1, 2022, for a longer period, unless providing it is impossible or requires disproportionate effort. We are not required to retain Personal Information for any specific period.</p>
 <p>For data portability requests, We will select a format to provide Your personal information that is readily usable and should allow You to transmit the information from one entity to another entity without hindrance.</p>
-<h3 id="do-not-sell-or-share-my-personal-information">5.12 Do Not Sell or Share My Personal Information <a class="heading-anchor" href="#do-not-sell-or-share-my-personal-information" aria-label="Link to this section">#</a></h3>
+<h3 id="do-not-sell-or-share-my-personal-information">5.12 Do Not Sell or Share My Personal Information <a class="heading-anchor" href="#do-not-sell-or-share-my-personal-information" aria-label="Link to this section"></a></h3>
 <p>You have the right to opt out of the sale and sharing of Your Personal Information. To exercise this right, click the "Do Not Sell or Share My Personal Information" link on the Service, contact Us using the methods listed in the "Contact Us" section, or follow the instructions below. We will not require You to create an account or verify Your identity in order to opt out, although We may ask for information reasonably necessary to identify the Personal Information to which Your request applies and to process the request.</p>
-<h4 id="opt-out-preference-signals-global-privacy-control">5.12.1 Opt-Out Preference Signals (Global Privacy Control) <a class="heading-anchor" href="#opt-out-preference-signals-global-privacy-control" aria-label="Link to this section">#</a></h4>
+<h4 id="opt-out-preference-signals-global-privacy-control">5.12.1 Opt-Out Preference Signals (Global Privacy Control) <a class="heading-anchor" href="#opt-out-preference-signals-global-privacy-control" aria-label="Link to this section"></a></h4>
 <p>Our Service recognizes and honors opt-out preference signals, such as the Global Privacy Control (GPC), as required by the CCPA/CPRA. If Your browser or browser extension transmits a legally recognized opt-out preference signal, We will treat it as a valid request to opt out of the sale and sharing of Personal Information linked to that browser or device and, where We can reasonably associate the signal with You, to Your Account. You may need to enable the signal separately on each browser and device that You use.</p>
 <p>Please note that the other opt-out methods described below are specific to the browser You use. You may need to opt out on every browser that You use.</p>
-<h4 id="website">5.12.2 Website <a class="heading-anchor" href="#website" aria-label="Link to this section">#</a></h4>
+<h4 id="website">5.12.2 Website <a class="heading-anchor" href="#website" aria-label="Link to this section"></a></h4>
 <p>Click the "Do Not Sell or Share My Personal Information" link on Our homepage, or the "Privacy Preferences" / "Update Privacy Preferences" control on the Service, to review Your privacy preferences and opt out of cookies and other technologies that We may use.</p>
 <p>Additionally, You can opt out of receiving ads that are personalized as served by Our Service Providers by following Our instructions presented on the Service:</p>
 <ul>
@@ -636,21 +639,21 @@
 <li>The <a href="http://optout.aboutads.info/?c=2&lang=EN" rel="external nofollow noopener" target="_blank">DAA's opt-out platform</a></li>
 </ul>
 <p>The opt-out will place a cookie on Your computer that is unique to the browser You use to opt out. If You change browsers or delete the cookies saved by Your browser, You will need to opt out again.</p>
-<h4 id="mobile-devices">5.12.3 Mobile Devices <a class="heading-anchor" href="#mobile-devices" aria-label="Link to this section">#</a></h4>
+<h4 id="mobile-devices">5.12.3 Mobile Devices <a class="heading-anchor" href="#mobile-devices" aria-label="Link to this section"></a></h4>
 <p>Your mobile device may give You the ability to opt out of the use of information about the apps You use in order to serve You ads that are targeted to Your interests:</p>
 <ul>
 <li>"Opt out of Interest-Based Ads" or "Opt out of Ads Personalization" on Android devices</li>
 <li>"Limit Ad Tracking" on iOS devices</li>
 </ul>
 <p>You can also stop the collection of location information from Your mobile device by changing the preferences on Your mobile device.</p>
-<h3 id="limit-the-use-or-disclosure-of-my-sensitive-personal-information">5.13 Limit the Use or Disclosure of My Sensitive Personal Information <a class="heading-anchor" href="#limit-the-use-or-disclosure-of-my-sensitive-personal-information" aria-label="Link to this section">#</a></h3>
+<h3 id="limit-the-use-or-disclosure-of-my-sensitive-personal-information">5.13 Limit the Use or Disclosure of My Sensitive Personal Information <a class="heading-anchor" href="#limit-the-use-or-disclosure-of-my-sensitive-personal-information" aria-label="Link to this section"></a></h3>
 <p>We do not collect or use sensitive Personal Information for purposes other than those specified in the CCPA/CPRA and its implementing regulations, and We do not collect or process sensitive Personal Information for the purpose of inferring characteristics about consumers. Accordingly, We are not required to provide, and do not provide, a method for submitting requests to limit the use or disclosure of sensitive Personal Information. If Our practices change, We will update this Privacy Policy and provide the required means to exercise this right.</p>
-<h2 id="your-us-state-privacy-rights">6. Your US State Privacy Rights<a class="heading-anchor" href="#your-us-state-privacy-rights" aria-label="Link to this section">#</a></h2>
+<h2 id="your-us-state-privacy-rights">6. Your US State Privacy Rights<a class="heading-anchor" href="#your-us-state-privacy-rights" aria-label="Link to this section"></a></h2>
 <p>This section applies to residents of US states whose comprehensive consumer privacy laws apply to Our processing of their Personal Data, including Colorado, Connecticut, Delaware, Indiana, Iowa, Kentucky, Maryland, Minnesota, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Rhode Island, Tennessee, Texas, Utah and Virginia, and other US states whose privacy laws give the rights described below. If You are a California resident, the "CCPA/CPRA Privacy Notice" section of this Privacy Policy applies to You.</p>
-<h3 id="personal-data-we-process-and-share">6.1 Personal Data We Process and Share <a class="heading-anchor" href="#personal-data-we-process-and-share" aria-label="Link to this section">#</a></h3>
+<h3 id="personal-data-we-process-and-share">6.1 Personal Data We Process and Share <a class="heading-anchor" href="#personal-data-we-process-and-share" aria-label="Link to this section"></a></h3>
 <p>The categories of Personal Data We process, and the purposes for which We process them, are described in the "Collecting and Using Your Personal Information" section. The categories of third parties with whom We share Personal Data, and the categories of Personal Data We share with them, are described in the "Use of Your Personal Data" section and the "Detailed Information on the Processing of Your Personal Data" section.</p>
 <p>We process sensitive Personal Data, such as precise geolocation or data revealing racial or ethnic origin, religious beliefs, health or sexual orientation, only with Your consent, or as the US State Privacy Laws otherwise allow.</p>
-<h3 id="your-rights-under-the-us-state-privacy-laws">6.2 Your Rights under the US State Privacy Laws <a class="heading-anchor" href="#your-rights-under-the-us-state-privacy-laws" aria-label="Link to this section">#</a></h3>
+<h3 id="your-rights-under-the-us-state-privacy-laws">6.2 Your Rights under the US State Privacy Laws <a class="heading-anchor" href="#your-rights-under-the-us-state-privacy-laws" aria-label="Link to this section"></a></h3>
 <p>Depending on the state where You live, You have the right to:</p>
 <ul>
 <li>Confirm whether We process Your Personal Data, and access it.</li>
@@ -660,34 +663,34 @@
 <li>Opt out of the processing of Your Personal Data for targeted advertising, of the sale of Your Personal Data, and of profiling in furtherance of decisions that produce legal or similarly significant effects concerning You.</li>
 <li>Obtain a list of the specific third parties to which We have disclosed Personal Data, where the law of Your state gives this right.</li>
 </ul>
-<h3 id="sale-of-personal-data-and-targeted-advertising">6.3 Sale of Personal Data and Targeted Advertising <a class="heading-anchor" href="#sale-of-personal-data-and-targeted-advertising" aria-label="Link to this section">#</a></h3>
+<h3 id="sale-of-personal-data-and-targeted-advertising">6.3 Sale of Personal Data and Targeted Advertising <a class="heading-anchor" href="#sale-of-personal-data-and-targeted-advertising" aria-label="Link to this section"></a></h3>
 <p>We share Personal Data with analytics and advertising partners in ways that the law of Your state may treat as a sale of Personal Data or as processing for targeted advertising. You can opt out at any time by contacting Us using the details in the "Contact Us" section. Where the law of Your state requires it, We also treat an opt-out preference signal sent by Your browser, such as Global Privacy Control, as a valid request to opt out.</p>
-<h3 id="exercising-your-rights">6.4 Exercising Your Rights <a class="heading-anchor" href="#exercising-your-rights" aria-label="Link to this section">#</a></h3>
+<h3 id="exercising-your-rights">6.4 Exercising Your Rights <a class="heading-anchor" href="#exercising-your-rights" aria-label="Link to this section"></a></h3>
 <p>You, or an authorized agent where the law of Your state allows it, can exercise these rights by contacting Us using the details in the "Contact Us" section. We may need to verify Your identity before We act on a request. We respond within 45 days of receiving Your request. Where reasonably necessary, We may extend this period once by 45 more days, and We will tell You so within the first 45 days. Requests are free of charge up to twice a year. We will not discriminate against You for exercising Your rights.</p>
-<h3 id="appeals">6.5 Appeals <a class="heading-anchor" href="#appeals" aria-label="Link to this section">#</a></h3>
+<h3 id="appeals">6.5 Appeals <a class="heading-anchor" href="#appeals" aria-label="Link to this section"></a></h3>
 <p>If We decline to take action on Your request, You may appeal Our decision by contacting Us using the details in the "Contact Us" section within a reasonable period after You receive Our response. We will respond to Your appeal in writing within 60 days, or within the shorter period the law of Your state requires, and explain the reasons for Our decision. If We deny Your appeal, You may contact the Attorney General of Your state.</p>
-<h2 id="do-not-track-policy-as-required-by-california-online-privacy-protection-act-caloppa">7. "Do Not Track" Policy as Required by California Online Privacy Protection Act (CalOPPA)<a class="heading-anchor" href="#do-not-track-policy-as-required-by-california-online-privacy-protection-act-caloppa" aria-label="Link to this section">#</a></h2>
+<h2 id="do-not-track-policy-as-required-by-california-online-privacy-protection-act-caloppa">7. "Do Not Track" Policy as Required by California Online Privacy Protection Act (CalOPPA)<a class="heading-anchor" href="#do-not-track-policy-as-required-by-california-online-privacy-protection-act-caloppa" aria-label="Link to this section"></a></h2>
 <p>Our Service does not respond to Do Not Track signals.</p>
 <p>However, some third-party websites do keep track of Your browsing activities. If You are visiting such websites, You can set Your preferences in Your web browser to inform websites that You do not want to be tracked. You can enable or disable DNT by visiting the preferences or settings page of Your web browser.</p>
-<h2 id="your-california-privacy-rights-california-s-shine-the-light-law">8. Your California Privacy Rights (California's Shine the Light law)<a class="heading-anchor" href="#your-california-privacy-rights-california-s-shine-the-light-law" aria-label="Link to this section">#</a></h2>
+<h2 id="your-california-privacy-rights-california-s-shine-the-light-law">8. Your California Privacy Rights (California's Shine the Light law)<a class="heading-anchor" href="#your-california-privacy-rights-california-s-shine-the-light-law" aria-label="Link to this section"></a></h2>
 <p>Under California Civil Code § 1798.83 (California's Shine the Light law), California residents with an established business relationship with Us can request information once a year about sharing their Personal Data with third parties for the third parties' direct marketing purposes.</p>
 <p>If You would like to make such a request, or to ask that We not disclose Your Personal Information to third parties for their direct marketing purposes, please submit Your request in writing using the contact information provided in the "Contact Us" section of this Privacy Policy.</p>
-<h2 id="california-privacy-rights-for-minor-users-california-business-and-professions-code-section-22581">9. California Privacy Rights for Minor Users (California Business and Professions Code Section 22581)<a class="heading-anchor" href="#california-privacy-rights-for-minor-users-california-business-and-professions-code-section-22581" aria-label="Link to this section">#</a></h2>
+<h2 id="california-privacy-rights-for-minor-users-california-business-and-professions-code-section-22581">9. California Privacy Rights for Minor Users (California Business and Professions Code Section 22581)<a class="heading-anchor" href="#california-privacy-rights-for-minor-users-california-business-and-professions-code-section-22581" aria-label="Link to this section"></a></h2>
 <p>California Business and Professions Code Section 22581 allows California residents under the age of 18 who are registered users of online sites, services or applications to request and obtain removal of content or information they have publicly posted.</p>
 <p>To request removal of such data, and if You are a California resident, You can contact Us using the contact information provided below, and include the email address associated with Your Account.</p>
 <p>Be aware that Your request does not guarantee complete or comprehensive removal of content or information posted online and that the law may not permit or require removal in certain circumstances.</p>
-<h2 id="children-s-and-minors-privacy">10. Children's and Minors' Privacy<a class="heading-anchor" href="#children-s-and-minors-privacy" aria-label="Link to this section">#</a></h2>
+<h2 id="children-s-and-minors-privacy">10. Children's and Minors' Privacy<a class="heading-anchor" href="#children-s-and-minors-privacy" aria-label="Link to this section"></a></h2>
 <p>The Service is not directed to, and We do not knowingly collect Personal Information from, anyone under the age of 13, or under the age of digital consent in Your country.</p>
 <p>If You are a parent or guardian and You believe Your child has provided Us with Personal Information, please contact Us. If We become aware that We have collected Personal Information from anyone under the age of 13, or under the age of digital consent in Your country, We will take steps to remove that information from Our servers as soon as reasonably possible.</p>
 <p>Some countries and states set a higher age at which an individual can consent to the processing of their own Personal Information. Where We rely on consent as a legal basis and the law applicable to a User sets an age higher than 13, We may require the consent of that User's parent or guardian before We collect and use their Personal Information.</p>
-<h2 id="links-to-other-websites">11. Links to Other Websites<a class="heading-anchor" href="#links-to-other-websites" aria-label="Link to this section">#</a></h2>
+<h2 id="links-to-other-websites">11. Links to Other Websites<a class="heading-anchor" href="#links-to-other-websites" aria-label="Link to this section"></a></h2>
 <p>Our Service may contain links to other websites that are not operated by Us. If You click on a third-party link, You will be directed to that third party's site. We strongly advise You to review the Privacy Policy of every site You visit.</p>
 <p>We have no control over and assume no responsibility for the content, privacy policies or practices of any third-party sites or services.</p>
-<h2 id="changes-to-this-privacy-policy">12. Changes to this Privacy Policy<a class="heading-anchor" href="#changes-to-this-privacy-policy" aria-label="Link to this section">#</a></h2>
+<h2 id="changes-to-this-privacy-policy">12. Changes to this Privacy Policy<a class="heading-anchor" href="#changes-to-this-privacy-policy" aria-label="Link to this section"></a></h2>
 <p>We may update Our Privacy Policy from time to time. We will notify You of any changes by posting the new Privacy Policy on this page.</p>
 <p>We will let You know via email and/or a prominent notice on Our Service, prior to the change becoming effective and update the "Last updated" date at the top of this Privacy Policy.</p>
 <p>You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.</p>
-<h2 id="contact-us">13. Contact Us<a class="heading-anchor" href="#contact-us" aria-label="Link to this section">#</a></h2>
+<h2 id="contact-us">13. Contact Us<a class="heading-anchor" href="#contact-us" aria-label="Link to this section"></a></h2>
 <p>If You have any questions about this Privacy Policy, You can contact Us:</p>
 <ul>
 <li>By email: <a href="mailto:icteridsoftware@gmail.com">icteridsoftware@gmail.com</a></li>
@@ -710,6 +713,7 @@
           <li><a href="/privacy/">Privacy</a></li>
           <li><a href="/terms/">Terms</a></li>
           <li><a href="/licenses/">Open-source licenses</a></li>
+          <li><button class="link-button" id="privacy-settings" type="button" hidden>Privacy and cookie settings</button></li>
         </ul>
       </nav>
       <div class="footer-bottom">

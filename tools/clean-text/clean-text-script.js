@@ -10,11 +10,12 @@ export function cleanTextCommand(options) {
     if (emptyLines === 'remove')
         perLine.push('/^[[:space:]]*$/d');
     const stages = perLine.length ? [{ script: perLine.join(';'), flags: ['-E'] }] : [];
-    // Its own stage, because N pulls in the next line without running the
-    // commands above on it. On an empty line, read the next; while both are
-    // empty, drop the first.
+    // A whole-text pass like the joins below: runs of empty lines at the start,
+    // between lines and at the end each become one empty line. (The usual
+    // line-by-line N;D idiom loses the empty line entirely in toybox when
+    // there are exactly two, because D leaves an empty pattern space.)
     if (emptyLines === 'squeeze') {
-        stages.push({ script: '/^[[:space:]]*$/{N;/^[[:space:]]*\\n[[:space:]]*$/D;}', flags: ['-E'] });
+        stages.push({ script: ':a;N;$!ba;s/^([[:space:]]*\\n)+/\\n/;s/\\n([[:space:]]*\\n)+/\\n\\n/g;s/\\n[[:space:]]*$/\\n/', flags: ['-E'] });
     }
     // Joining reads the whole text into one buffer (:a;N;$!ba), then replaces
     // line breaks, absorbing spaces around them so words don't get doubled gaps.

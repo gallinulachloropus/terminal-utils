@@ -175,6 +175,12 @@ class ChecksumPage {
             return;
         }
         this.match.hidden = false;
+        // Something that isn't a checksum at all says nothing about the file.
+        const { name, length } = this.selected;
+        if (expected.length !== length || !/^[0-9a-f]+$/.test(expected)) {
+            this.match.textContent = `That doesn't look like a ${name} checksum, which is ${length} characters of 0–9 and a–f. Check what you pasted.`;
+            return;
+        }
         if (expected === this.result) {
             this.match.textContent = `✓ Match. The ${this.selected.name} checksums are identical.`;
             this.match.classList.add('match-ok');

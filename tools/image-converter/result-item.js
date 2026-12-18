@@ -27,6 +27,10 @@ export class ResultItem {
     note = document.createElement('p');
     download = document.createElement('a');
     objectUrl = null;
+    /** The converted file, for "Download all". */
+    output = null;
+    /** The original's size in megapixels, when the browser can read it. */
+    megapixels = null;
     constructor(file) {
         this.file = file;
         this.element.className = 'result image-result';
@@ -47,15 +51,21 @@ export class ResultItem {
         this.element.append(this.preview, text, this.download);
         this.reset();
     }
-    /** Back to "Converting…", freeing the previous result. */
+    /** Back to "Waiting…" in the queue, freeing the previous result. */
     reset() {
         this.revoke();
         this.element.classList.remove('error');
-        this.status.textContent = 'Converting…';
+        this.status.textContent = 'Waiting…';
         this.note.hidden = true;
         this.preview.hidden = true;
         this.preview.replaceChildren();
         this.download.hidden = true;
+    }
+    /** note: e.g. a warning that a very large image will be slow. */
+    converting(note) {
+        this.status.textContent = 'Converting…';
+        this.note.textContent = note ?? '';
+        this.note.hidden = !note;
     }
     /**
      * smallSavingHint: shown when the result is less than 5% smaller than the
@@ -65,6 +75,9 @@ export class ResultItem {
         this.revoke();
         const blob = new Blob([data], { type });
         this.objectUrl = URL.createObjectURL(blob);
+        this.output = { name: downloadName, blob };
+        // Same format but bigger: the original is the better file to keep.
+        const larger = smallSavingHint !== null && blob.size >= this.file.size;
         const image = document.createElement('img');
         image.alt = '';
         image.decoding = 'async';
@@ -79,14 +92,20 @@ export class ResultItem {
         this.preview.title = `Open ${downloadName} in a new tab`;
         this.preview.append(image);
         this.preview.hidden = false;
+        this.note.hidden = true;
         if (warning) {
             this.note.textContent = warning;
+            this.note.hidden = false;
+        }
+        else if (larger) {
+            this.note.textContent = `Larger than the original, so keep your original. ${smallSavingHint}`;
             this.note.hidden = false;
         }
         else if (smallSavingHint && blob.size > this.file.size * 0.95) {
             this.note.textContent = smallSavingHint;
             this.note.hidden = false;
         }
+        this.download.className = larger ? 'button secondary' : 'button';
         this.download.href = this.objectUrl;
         this.download.download = downloadName;
         this.download.textContent = 'Download';
@@ -101,6 +120,7 @@ export class ResultItem {
     showError(message, link) {
         this.revoke();
         this.element.classList.add('error');
+        this.note.hidden = true;
         this.status.textContent = message;
         if (link) {
             const anchor = document.createElement('a');
@@ -118,6 +138,7 @@ export class ResultItem {
         if (this.objectUrl)
             URL.revokeObjectURL(this.objectUrl);
         this.objectUrl = null;
+        this.output = null;
     }
 }
 //# sourceMappingURL=result-item.js.map

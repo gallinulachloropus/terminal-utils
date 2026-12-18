@@ -1,5 +1,25 @@
 // Turns the Sort Lines form into toybox sort arguments.
+/**
+ * Removes duplicate lines, keeping the first of each in its place: number the
+ * lines, sort by text then number, keep the first of each run of equal text,
+ * then put them back in number order and drop the numbers. (sort -u alone
+ * can't do it: toybox's sort isn't stable, so it may keep a later copy.)
+ */
+function dedupeInPlace(ignoreCase) {
+    return {
+        stages: [
+            { command: 'sed', args: ['='] },
+            { command: 'sed', args: ['N;s/\\n/\t/'] },
+            { command: 'sort', args: ['-t', '\t', ...(ignoreCase ? ['-f'] : []), '-k', '2', '-k', '1,1n'] },
+            { command: 'uniq', args: ['-f', '1', ...(ignoreCase ? ['-i'] : [])] },
+            { command: 'sort', args: ['-n'] },
+            { command: 'cut', args: ['-f', '2-'] },
+        ],
+    };
+}
 export function sortCommand(options) {
+    if (options.unique && options.keepOrder)
+        return dedupeInPlace(options.ignoreCase);
     const args = [];
     if (options.order === 'numeric')
         args.push('-n');

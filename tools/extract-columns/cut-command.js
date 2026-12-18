@@ -17,6 +17,10 @@ export function parseList(list) {
     return { list: items.join(',') };
 }
 export function cutCommand(options) {
+    // An empty field is a prompt, not a mistake: it's empty while typing.
+    if (!options.list.replace(/[\s,]/g, '')) {
+        return { notice: options.separator === 'characters' ? 'Enter the characters to keep, such as 1-10.' : 'Enter the columns to keep, such as 1,3.' };
+    }
     const parsed = parseList(options.list);
     if ('error' in parsed)
         return parsed;

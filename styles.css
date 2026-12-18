@@ -189,6 +189,16 @@ main.container {
   padding: 0;
   list-style: none;
 }
+/* A button that looks like the links around it. */
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
 
 .breadcrumb ol {
   display: flex;
@@ -213,6 +223,7 @@ main.container {
   font-size: 0.7em;
   font-weight: 400;
   vertical-align: middle;
+  white-space: nowrap;
 }
 
 .lead { margin: 0 0 24px; color: var(--muted); }
@@ -234,7 +245,17 @@ main.container {
   text-decoration: none;
   opacity: 0;
 }
+/* Drawn by CSS so the "#" isn't part of the heading's text for crawlers. */
+.heading-anchor::after { content: "#"; }
 :is(h2, h3, h4):hover > .heading-anchor, .heading-anchor:focus-visible { opacity: 1; }
+.summary {
+  margin-bottom: 32px;
+  padding: 4px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.summary h2 { margin-top: 16px; }
 .about { margin-top: 48px; }
 
 /* Form controls */
@@ -284,36 +305,26 @@ input[type="range"] { accent-color: var(--accent); }
   list-style: none;
 }
 
-.tool-link {
-  display: block;
+.tool-group h2 { margin: 28px 0 12px; font-size: 1.1rem; }
+
+/* A card whose heading link covers the whole card (see renderToolCard). */
+.tool {
+  position: relative;
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
-  color: inherit;
-  text-decoration: none;
   transition: border-color 0.15s;
 }
-.tool-link:hover, .tool-link:focus-visible { border-color: var(--accent); }
+.tool:hover, .tool:focus-within { border-color: var(--accent); }
+.tool-link { color: inherit; text-decoration: none; }
+.tool-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+/* Draw the focus ring around the whole card rather than just the name. */
+.tool-link:focus-visible { outline: none; }
+.tool-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .tool-name { margin: 0 0 4px; font-size: 1.1rem; color: var(--accent); }
-.tool-description { margin: 0 0 8px; }
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.tag {
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--tag-bg);
-  color: var(--muted);
-  font-size: 0.75rem;
-}
+.tool-description { margin: 0; }
 
 .empty { color: var(--muted); }
 
@@ -357,6 +368,19 @@ input[type="range"] { accent-color: var(--accent); }
 
 .results { list-style: none; margin: 24px 0 0; padding: 0; }
 .results + .button { margin-top: 16px; }
+.button-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+/* WebP Converter: which way each file goes. */
+.directions {
+  display: grid;
+  gap: 4px;
+  margin: -8px 0 20px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+.directions strong { color: var(--accent); }
 
 .result {
   display: flex;
@@ -460,6 +484,9 @@ input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent);
 }
 .choice-group label { display: flex; align-items: center; gap: 6px; }
 .choice-group:disabled label { color: var(--muted); }
+.choice-group label:has(:disabled) { color: var(--muted); }
+/* An option that depends on the one above it. */
+.choice-group .sub-option { margin-left: 22px; }
 input[type="radio"] { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
 
 .option-grid {

@@ -6,6 +6,9 @@
   <title>Page Not Found – terminal-utils</title>
   <meta name="description" content="Open-source command-line tools and libraries, compiled to WebAssembly. Everything runs in your browser - your files never leave your device.">
   <link rel="icon" href="/favicon.ico" sizes="16x16">
+  <link rel="icon" href="/favicon-32.ico" sizes="32x32">
+  <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <!-- Dark is the default; apply a saved choice before first paint so the page doesn't flash. -->
   <script>try { var t = localStorage.getItem('theme'); if (t === 'light') document.documentElement.dataset.theme = t; else if (t === 'system') delete document.documentElement.dataset.theme; } catch (e) {}</script>
   <link rel="stylesheet" href="/styles.css">
@@ -17,15 +20,25 @@
   <meta property="og:title" content="Page Not Found">
   <meta property="og:description" content="Open-source command-line tools and libraries, compiled to WebAssembly. Everything runs in your browser - your files never leave your device.">
   <meta property="og:url" content="https://terminal-utils.online/404.html">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://terminal-utils.online/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="terminal-utils: command-line tools, compiled for your browser. Free and private: your files never leave your device.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="noindex">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8842213631414111" crossorigin="anonymous"></script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P9WPJWFK"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
     gtag('js', new Date());
   </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P9WPJWFK"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8842213631414111" crossorigin="anonymous"></script>
+  <script type="module" src="/consent.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -51,6 +64,7 @@
           <li><a href="/privacy/">Privacy</a></li>
           <li><a href="/terms/">Terms</a></li>
           <li><a href="/licenses/">Open-source licenses</a></li>
+          <li><button class="link-button" id="privacy-settings" type="button" hidden>Privacy and cookie settings</button></li>
         </ul>
       </nav>
       <div class="footer-bottom">

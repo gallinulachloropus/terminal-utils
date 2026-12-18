@@ -1,8 +1,11 @@
 import { describeCrash, describeFailure, describeWarnings } from '../../imagemagick/magick-messages.js';
 import { MagickRunner } from '../../imagemagick/magick-runner.js';
 import { convertCommand, outputFormat, outputName } from './convert-command.js';
+import { zipFiles } from '../../zip.js';
 import { ResultItem } from './result-item.js';
 const $ = (selector) => document.querySelector(selector);
+/** Above this, warn that converting will be slow and memory hungry. */
+const LARGE_MEGAPIXELS = 50;
 const MIME_TYPES = {
     jpeg: 'image/jpeg',
     png: 'image/png',
@@ -16,10 +19,26 @@ function smallSavingHint(format, options) {
     }
     if (format === 'gif')
         return 'GIFs are already limited to 256 colours. Converting to WebP usually makes them much smaller.';
-    return 'This image may already be well compressed. Try a lower quality, or keep the original.';
+    return 'This image may already be well compressed. Try a lower quality.';
 }
 function isHeic(file) {
     return /^image\/hei[cf]/.test(file.type) || /\.hei[cf]$/i.test(file.name);
+}
+/** The image's size in megapixels, read by the browser (null for formats it can't open, such as PSD). */
+function megapixels(file) {
+    return new Promise((resolve) => {
+        const url = URL.createObjectURL(file);
+        const image = new Image();
+        image.onload = () => {
+            URL.revokeObjectURL(url);
+            resolve((image.naturalWidth * image.naturalHeight) / 1e6);
+        };
+        image.onerror = () => {
+            URL.revokeObjectURL(url);
+            resolve(null);
+        };
+        image.src = url;
+    });
 }
 /**
  * Converts and compresses images with ImageMagick, one at a time. Changing an
@@ -46,6 +65,8 @@ class ImageConverterPage {
     fileInput = $('#file-input');
     results = $('#results');
     clearButton = $('#clear');
+    downloadAllButton = $('#download-all');
+    resultsStatus = $('#results-status');
     command = $('#command');
     copyCommandButton = $('#copy-command');
     items = [];
@@ -56,6 +77,9 @@ class ImageConverterPage {
         const sampleName = this.format.dataset.sample ?? 'photo.jpg';
         const sampleType = sampleName.endsWith('.webp') ? 'image/webp' : sampleName.endsWith('.png') ? 'image/png' : 'image/jpeg';
         this.sampleFile = new File([], sampleName, { type: sampleType });
+        // A page can turn an option on by default (Compress Images: reduce colours).
+        if (this.format.dataset.reduceColors !== undefined)
+            this.reduceColors.checked = true;
         this.format.addEventListener('change', () => this.optionsChanged());
         this.webpTo?.addEventListener('change', () => this.optionsChanged());
         // Show the value while dragging; convert again once it's released.
@@ -81,6 +105,7 @@ class ImageConverterPage {
             this.addFiles(event.dataTransfer?.files ?? null);
         });
         this.clearButton.addEventListener('click', () => this.clear());
+        this.downloadAllButton.addEventListener('click', () => this.downloadAll());
         this.copyCommandButton.addEventListener('click', () => this.copyCommand());
         this.updateVisibility();
         this.updateCommand();
@@ -126,22 +151,60 @@ class ImageConverterPage {
             item.dispose();
         this.items = [];
         this.clearButton.hidden = true;
+        this.updateDownloadAll();
         this.updateCommand();
     }
     async processQueue() {
         if (this.processing)
             return;
         this.processing = true;
+        this.updateDownloadAll();
         let item;
         while ((item = this.queue.shift()))
             await this.convert(item);
         this.processing = false;
+        this.updateDownloadAll();
+        this.announce();
+    }
+    /** Offered once everything is converted and there's more than one file. */
+    updateDownloadAll() {
+        const done = this.items.filter((item) => item.output);
+        this.downloadAllButton.hidden = this.processing || done.length < 2;
+    }
+    async downloadAll() {
+        const outputs = this.items.flatMap((item) => (item.output ? [item.output] : []));
+        if (!outputs.length)
+            return;
+        const url = URL.createObjectURL(await zipFiles(outputs.map(({ name, blob }) => ({ name, data: blob }))));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'images.zip';
+        link.click();
+        // Revoking immediately can cancel the download in some browsers.
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    /** One line for screen readers when the list is done, rather than every row. */
+    announce() {
+        if (!this.items.length)
+            return;
+        const converted = this.items.filter((item) => item.output).length;
+        const failed = this.items.length - converted;
+        const images = (n) => `${n} image${n === 1 ? '' : 's'}`;
+        this.resultsStatus.textContent = failed
+            ? `Converted ${converted} of ${images(this.items.length)}. ${failed} could not be converted.`
+            : `Converted ${images(converted)}.`;
     }
     async convert(item) {
         if (isHeic(item.file)) {
             item.showError("HEIC photos aren't supported here.", { href: '/tools/heic/', text: 'Use the HEIC Converter.' });
             return;
         }
+        item.megapixels ??= await megapixels(item.file);
+        // The list may have been cleared, or the options changed, meanwhile.
+        if (!this.items.includes(item) || this.queue.includes(item))
+            return;
+        const large = item.megapixels !== null && item.megapixels > LARGE_MEGAPIXELS;
+        item.converting(large ? `This is a large image (${Math.round(item.megapixels)} megapixels), so it may take a while and use a lot of memory.` : null);
         const options = this.options;
         const format = outputFormat(item.file, options);
         const { job } = convertCommand(item.file, options);

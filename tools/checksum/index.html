@@ -6,6 +6,9 @@
   <title>SHA-256 &amp; MD5 Checksum Calculator: Verify a File</title>
   <meta name="description" content="Calculate a file&#39;s SHA-256, SHA-512, SHA-1 or MD5 checksum and check a download against its published hash. Works with large files. Nothing is uploaded.">
   <link rel="icon" href="/favicon.ico" sizes="16x16">
+  <link rel="icon" href="/favicon-32.ico" sizes="32x32">
+  <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <!-- Dark is the default; apply a saved choice before first paint so the page doesn't flash. -->
   <script>try { var t = localStorage.getItem('theme'); if (t === 'light') document.documentElement.dataset.theme = t; else if (t === 'system') delete document.documentElement.dataset.theme; } catch (e) {}</script>
   <link rel="stylesheet" href="/styles.css">
@@ -17,17 +20,27 @@
   <meta property="og:title" content="SHA-256 &amp; MD5 Checksum Calculator: Verify a File">
   <meta property="og:description" content="Calculate a file&#39;s SHA-256, SHA-512, SHA-1 or MD5 checksum and check a download against its published hash. Works with large files. Nothing is uploaded.">
   <meta property="og:url" content="https://terminal-utils.online/tools/checksum/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://terminal-utils.online/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="terminal-utils: command-line tools, compiled for your browser. Free and private: your files never leave your device.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://terminal-utils.online/tools/checksum/">
   <meta name="robots" content="max-image-preview:large">
   <script type="module" src="/tools/checksum/main.js"></script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8842213631414111" crossorigin="anonymous"></script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P9WPJWFK"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
     gtag('js', new Date());
   </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P9WPJWFK"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8842213631414111" crossorigin="anonymous"></script>
+  <script type="module" src="/consent.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -84,8 +97,8 @@
     <li><a href="/tools/checksum/" aria-current="page">Checksum Calculator</a></li>
   </ol>
 </nav>
-<h1 class="tool-heading">Checksum Calculator <span class="program"><span class="visually-hidden">– </span>toybox sha256sum</span></h1>
-<p class="lead">Calculate the SHA-256, SHA-1 or MD5 checksum of a file or text, and check a download against its published checksum. Files are read on your device and never uploaded.</p>
+<h1 class="tool-heading">Checksum Calculator <span class="program"><span class="visually-hidden">– </span>toybox sha*sum, md5sum</span></h1>
+<p class="lead">Calculate the SHA-256, SHA-512, SHA-1 or MD5 checksum of a file or text (SHA-384 and SHA-224 too), and check a download against its published checksum. Files are read on your device and never uploaded.</p>
 
 <div class="text-tool">
   <fieldset class="choice-group">
@@ -186,77 +199,24 @@
 <section class="related-tools" aria-labelledby="related-tools">
   <h2 id="related-tools">More tools</h2>
   <ul class="tool-list">
-  <li class="tool" data-search="heic converter libheif convert iphone heic photos to jpeg, png or webp. image photo heic heif jpeg png webp convert">
-    <a class="tool-link" href="/tools/heic/">
-      <h3 class="tool-name">HEIC Converter <span class="program"><span class="visually-hidden">– </span>libheif</span></h3>
-      <p class="tool-description">Convert iPhone HEIC photos to JPEG, PNG or WebP.</p>
-      <ul class="tags" aria-label="Tags"><li class="tag">image</li><li class="tag">photo</li><li class="tag">heic</li><li class="tag">heif</li><li class="tag">jpeg</li><li class="tag">png</li><li class="tag">webp</li><li class="tag">convert</li></ul>
-    </a>
-  </li>
-  <li class="tool" data-search="image converter imagemagick convert images between jpeg, png, webp and gif. removes camera details and location data too. image photo convert jpeg png webp gif metadata">
-    <a class="tool-link" href="/tools/image-converter/">
-      <h3 class="tool-name">Image Converter <span class="program"><span class="visually-hidden">– </span>ImageMagick</span></h3>
-      <p class="tool-description">Convert images between JPEG, PNG, WebP and GIF. Removes camera details and location data too.</p>
-      <ul class="tags" aria-label="Tags"><li class="tag">image</li><li class="tag">photo</li><li class="tag">convert</li><li class="tag">jpeg</li><li class="tag">png</li><li class="tag">webp</li><li class="tag">gif</li><li class="tag">metadata</li></ul>
-    </a>
-  </li>
-  <li class="tool" data-search="webp converter imagemagick convert webp images to jpeg, png or gif, and jpeg or png images to webp. image webp jpeg png gif convert">
-    <a class="tool-link" href="/tools/webp-converter/">
-      <h3 class="tool-name">WebP Converter <span class="program"><span class="visually-hidden">– </span>ImageMagick</span></h3>
-      <p class="tool-description">Convert WebP images to JPEG, PNG or GIF, and JPEG or PNG images to WebP.</p>
-      <ul class="tags" aria-label="Tags"><li class="tag">image</li><li class="tag">webp</li><li class="tag">jpeg</li><li class="tag">png</li><li class="tag">gif</li><li class="tag">convert</li></ul>
-    </a>
-  </li>
-  <li class="tool" data-search="compress images imagemagick make jpeg, png, webp and gif images smaller. adjust the quality and see the new size. image photo compress reduce size optimize jpeg png webp">
-    <a class="tool-link" href="/tools/compress-images/">
-      <h3 class="tool-name">Compress Images <span class="program"><span class="visually-hidden">– </span>ImageMagick</span></h3>
-      <p class="tool-description">Make JPEG, PNG, WebP and GIF images smaller. Adjust the quality and see the new size.</p>
-      <ul class="tags" aria-label="Tags"><li class="tag">image</li><li class="tag">photo</li><li class="tag">compress</li><li class="tag">reduce</li><li class="tag">size</li><li class="tag">optimize</li><li class="tag">jpeg</li><li class="tag">png</li><li class="tag">webp</li></ul>
-    </a>
-  </li>
   <li class="tool" data-search="sed stream editor toybox sed run sed scripts on text and see the output as you type. find and replace, delete lines, and more. text regex find replace sed unix command-line">
-    <a class="tool-link" href="/tools/sed/">
-      <h3 class="tool-name">sed Stream Editor <span class="program"><span class="visually-hidden">– </span>toybox sed</span></h3>
-      <p class="tool-description">Run sed scripts on text and see the output as you type. Find and replace, delete lines, and more.</p>
-      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">regex</li><li class="tag">find</li><li class="tag">replace</li><li class="tag">sed</li><li class="tag">unix</li><li class="tag">command-line</li></ul>
-    </a>
+    <h3 class="tool-name"><a class="tool-link" href="/tools/sed/">sed Stream Editor <span class="program"><span class="visually-hidden">– </span>toybox sed</span></a></h3>
+    <p class="tool-description">Run sed scripts on text and see the output as you type. Find and replace, delete lines, and more.</p>
   </li>
   <li class="tool" data-search="find and replace toybox sed replace words or phrases in text or a file. rearrange text with placeholders, or use regular expressions. text find replace search rename regex placeholders">
-    <a class="tool-link" href="/tools/find-replace/">
-      <h3 class="tool-name">Find and Replace <span class="program"><span class="visually-hidden">– </span>toybox sed</span></h3>
-      <p class="tool-description">Replace words or phrases in text or a file. Rearrange text with placeholders, or use regular expressions.</p>
-      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">find</li><li class="tag">replace</li><li class="tag">search</li><li class="tag">rename</li><li class="tag">regex</li><li class="tag">placeholders</li></ul>
-    </a>
+    <h3 class="tool-name"><a class="tool-link" href="/tools/find-replace/">Find and Replace <span class="program"><span class="visually-hidden">– </span>toybox sed</span></a></h3>
+    <p class="tool-description">Replace words or phrases in text or a file. Rearrange text with placeholders, or use regular expressions.</p>
   </li>
   <li class="tool" data-search="clean up text toybox sed remove line breaks, empty lines and extra spaces from text copied from pdfs, emails and more. text line breaks empty lines whitespace spaces trim format">
-    <a class="tool-link" href="/tools/clean-text/">
-      <h3 class="tool-name">Clean Up Text <span class="program"><span class="visually-hidden">– </span>toybox sed</span></h3>
-      <p class="tool-description">Remove line breaks, empty lines and extra spaces from text copied from PDFs, emails and more.</p>
-      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">line breaks</li><li class="tag">empty lines</li><li class="tag">whitespace</li><li class="tag">spaces</li><li class="tag">trim</li><li class="tag">format</li></ul>
-    </a>
+    <h3 class="tool-name"><a class="tool-link" href="/tools/clean-text/">Clean Up Text <span class="program"><span class="visually-hidden">– </span>toybox sed</span></a></h3>
+    <p class="tool-description">Remove line breaks, empty lines and extra spaces from text copied from PDFs, emails and more.</p>
   </li>
   <li class="tool" data-search="sort lines toybox sort sort lines alphabetically, numerically or naturally. reverse the order, remove duplicates, or sort a csv by column. text sort alphabetize order numbers duplicates csv">
-    <a class="tool-link" href="/tools/sort-lines/">
-      <h3 class="tool-name">Sort Lines <span class="program"><span class="visually-hidden">– </span>toybox sort</span></h3>
-      <p class="tool-description">Sort lines alphabetically, numerically or naturally. Reverse the order, remove duplicates, or sort a CSV by column.</p>
-      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">sort</li><li class="tag">alphabetize</li><li class="tag">order</li><li class="tag">numbers</li><li class="tag">duplicates</li><li class="tag">csv</li></ul>
-    </a>
-  </li>
-  <li class="tool" data-search="extract columns toybox cut keep only the columns you need from csv, tsv or delimited text, reorder them, or cut characters by position. text csv tsv columns fields extract cut">
-    <a class="tool-link" href="/tools/extract-columns/">
-      <h3 class="tool-name">Extract Columns <span class="program"><span class="visually-hidden">– </span>toybox cut</span></h3>
-      <p class="tool-description">Keep only the columns you need from CSV, TSV or delimited text, reorder them, or cut characters by position.</p>
-      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">csv</li><li class="tag">tsv</li><li class="tag">columns</li><li class="tag">fields</li><li class="tag">extract</li><li class="tag">cut</li></ul>
-    </a>
-  </li>
-  <li class="tool" data-search="word counter toybox wc count words, characters, lines and bytes in text or a file as you type, with reading time. text words characters lines count length reading time">
-    <a class="tool-link" href="/tools/word-counter/">
-      <h3 class="tool-name">Word Counter <span class="program"><span class="visually-hidden">– </span>toybox wc</span></h3>
-      <p class="tool-description">Count words, characters, lines and bytes in text or a file as you type, with reading time.</p>
-      <ul class="tags" aria-label="Tags"><li class="tag">text</li><li class="tag">words</li><li class="tag">characters</li><li class="tag">lines</li><li class="tag">count</li><li class="tag">length</li><li class="tag">reading time</li></ul>
-    </a>
+    <h3 class="tool-name"><a class="tool-link" href="/tools/sort-lines/">Sort Lines <span class="program"><span class="visually-hidden">– </span>toybox sort</span></a></h3>
+    <p class="tool-description">Sort lines alphabetically, numerically or naturally. Reverse the order, remove duplicates, or sort a CSV by column.</p>
   </li>
   </ul>
+  <p><a href="/">See all tools</a></p>
 </section>
   </main>
 <aside class="ad container" aria-label="Advertisement">
@@ -275,6 +235,7 @@
           <li><a href="/privacy/">Privacy</a></li>
           <li><a href="/terms/">Terms</a></li>
           <li><a href="/licenses/">Open-source licenses</a></li>
+          <li><button class="link-button" id="privacy-settings" type="button" hidden>Privacy and cookie settings</button></li>
         </ul>
       </nav>
       <div class="footer-bottom">

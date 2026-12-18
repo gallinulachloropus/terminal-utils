@@ -79,7 +79,7 @@ export class ToolPage {
         }
         const result = await this.runner.run(command.stages, new TextEncoder().encode(this.input.value));
         if (result.status !== 'cancelled')
-            this.showResult(result);
+            this.showResult(result, command.notice);
     }
     showCommand(command) {
         if (this.editorLink) {
@@ -92,17 +92,19 @@ export class ToolPage {
             this.command.textContent = `${this.options.program} …`;
             return;
         }
-        const file = shellQuote(this.inputName);
+        // "./" so a name like "-notes.txt" isn't read as an option.
+        const file = shellQuote(this.inputName.startsWith('-') ? `./${this.inputName}` : this.inputName);
         const stages = command.stages.length ? command.stages : [{ command: 'cat', args: [] }];
         this.command.textContent = stages
             .map((stage, i) => [stage.command, ...stage.args.map(shellQuote), ...(i === 0 ? [file] : [])].join(' '))
             .join(' | ');
     }
-    showResult(result) {
+    showResult(result, notice) {
         switch (result.status) {
             case 'done':
                 this.show({
                     output: result.stdout,
+                    notice,
                     error: result.stderr.trimEnd(),
                     exitCode: result.exitCode,
                 });
@@ -129,7 +131,8 @@ export class ToolPage {
         this.stderr.textContent = state.error ?? '';
         this.stderr.hidden = !state.error;
         if (this.exitStatus) {
-            this.exitStatus.textContent = state.exitCode === undefined ? '' : `exit ${state.exitCode}`;
+            const shown = state.exitCode !== undefined && (state.exitCode !== 0 || this.options.showExitZero);
+            this.exitStatus.textContent = shown ? `exit ${state.exitCode}` : '';
             this.exitStatus.classList.toggle('error', !!state.exitCode);
         }
         if (this.downloadButton)

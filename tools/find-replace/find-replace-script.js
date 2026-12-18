@@ -87,6 +87,9 @@ export function findReplaceCommand(options) {
         ? `${d === '/' ? '/' : `\\${d}`}${address}${d}${options.lineFilter === 'not-containing' ? '!' : ''}`
         : '';
     const script = `${addressPart}s${d}${regex}${d}${pattern.replacement}${d}g${matchCase ? '' : 'I'}`;
-    return { stages: [{ script, flags: ['-E'] }] };
+    const notice = d === '\x01'
+        ? 'Your text uses every usual sed delimiter, so the command uses an invisible control character instead. It works here and in GNU sed, but may not survive copying into a terminal.'
+        : undefined;
+    return { stages: [{ script, flags: ['-E'] }], notice };
 }
 //# sourceMappingURL=find-replace-script.js.map

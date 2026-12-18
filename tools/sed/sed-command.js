@@ -11,6 +11,7 @@ export function sedToolCommand(command) {
     return {
         stages: command.stages.map((stage) => ({ command: 'sed', args: sedArgs(stage) })),
         editorUrl: single && `/tools/sed/?${new URLSearchParams({ script: single.script, flags: single.flags.join(' ') })}`,
+        notice: command.notice,
     };
 }
 //# sourceMappingURL=sed-command.js.map

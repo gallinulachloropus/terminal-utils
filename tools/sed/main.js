@@ -23,7 +23,7 @@ if (params.has('script')) {
         // Storage blocked; keep the sample text.
     }
 }
-const page = new ToolPage(() => ({ stages: [{ command: 'sed', args: sedArgs({ script: scriptInput.value, flags: selectedFlags() }) }] }), { program: 'sed', sampleInput, downloadSuffix: '-edited', timeoutHint: 'Does the script loop forever?' });
+const page = new ToolPage(() => ({ stages: [{ command: 'sed', args: sedArgs({ script: scriptInput.value, flags: selectedFlags() }) }] }), { program: 'sed', sampleInput, downloadSuffix: '-edited', timeoutHint: 'Does the script loop forever?', showExitZero: true });
 page.watch(scriptInput, flagN, flagE);
 for (const button of Array.from(document.querySelectorAll('[data-example]'))) {
     button.addEventListener('click', () => {

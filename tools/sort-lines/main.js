@@ -5,6 +5,7 @@ const orderInputs = Array.from(document.querySelectorAll('input[name="order"]'))
 const reverse = $('#reverse');
 const ignoreCase = $('#ignore-case');
 const unique = $('#unique');
+const keepOrder = $('#keep-order');
 const ignoreLeadingSpaces = $('#leading-spaces');
 const sortBy = $('#sort-by');
 const columnFields = $('#column-fields');
@@ -14,11 +15,18 @@ const optionsNote = $('#options-note');
 const SAMPLE_INPUT = 'banana\nCherry\napple\ndate\nBanana\napple\nelderberry\n';
 const selectedOrder = () => (orderInputs.find((input) => input.checked)?.value ?? 'alphabetical');
 function updateForm() {
-    ignoreCase.disabled = selectedOrder() !== 'alphabetical';
+    keepOrder.disabled = !unique.checked;
+    // Without sorting, only "Ignore case" still applies.
+    const unsorted = unique.checked && keepOrder.checked;
+    for (const input of [...orderInputs, reverse, ignoreLeadingSpaces, sortBy, column, separator])
+        input.disabled = unsorted;
+    ignoreCase.disabled = !unsorted && selectedOrder() !== 'alphabetical';
     columnFields.hidden = sortBy.value !== 'column';
-    optionsNote.textContent = unique.checked && sortBy.value === 'column'
-        ? 'Lines with the same value in the chosen column count as duplicates, so only the first is kept.'
-        : '';
+    optionsNote.textContent = unsorted
+        ? 'Lines stay in their original order, and only the first copy of each is kept.'
+        : unique.checked && sortBy.value === 'column'
+            ? 'Lines with the same value in the chosen column count as duplicates, so only the first is kept.'
+            : '';
     optionsNote.hidden = !optionsNote.textContent;
 }
 const page = new ToolPage(() => sortCommand({
@@ -26,12 +34,13 @@ const page = new ToolPage(() => sortCommand({
     reverse: reverse.checked,
     ignoreCase: ignoreCase.checked,
     unique: unique.checked,
+    keepOrder: keepOrder.checked,
     ignoreLeadingSpaces: ignoreLeadingSpaces.checked,
     column: sortBy.value === 'column' ? column.valueAsNumber : null,
     separator: separator.value,
 }), { program: 'sort', sampleInput: SAMPLE_INPUT, downloadSuffix: '-sorted' });
-page.watch(reverse, ignoreCase, unique, ignoreLeadingSpaces, sortBy, column, separator, ...orderInputs);
-for (const element of [unique, sortBy, ...orderInputs])
+page.watch(reverse, ignoreCase, unique, keepOrder, ignoreLeadingSpaces, sortBy, column, separator, ...orderInputs);
+for (const element of [unique, keepOrder, sortBy, ...orderInputs])
     element.addEventListener('change', updateForm);
 updateForm();
 for (const button of Array.from(document.querySelectorAll('[data-example]'))) {
@@ -42,6 +51,7 @@ for (const button of Array.from(document.querySelectorAll('[data-example]'))) {
         reverse.checked = 'reverse' in data;
         ignoreCase.checked = 'ignoreCase' in data;
         unique.checked = 'unique' in data;
+        keepOrder.checked = 'keepOrder' in data;
         ignoreLeadingSpaces.checked = false;
         sortBy.value = data.column ? 'column' : 'line';
         column.value = data.column ?? '1';
